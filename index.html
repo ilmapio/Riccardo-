@@ -184,8 +184,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <h2>COMMUNITY</h2>
 <div class="card">
 <p>Discussioni, analisi e confronto sportivo.</p>
-<textarea placeholder="Scrivi un messaggio"></textarea>
-<button onclick="pending()">PUBBLICA</button>
+<textarea id="communityBody" maxlength="2000" placeholder="Scrivi un messaggio"></textarea>
+<button id="communityPublish">PUBBLICA</button><p id="communityStatus" role="status"></p><div id="communityFeed"></div>
 </div>
 </section>
 
@@ -288,7 +288,7 @@ async function loadWallet(session) {
 }
 supabaseClient?.auth.onAuthStateChange((_event, session) => {
   renderSession(session);
-  setTimeout(() => loadWallet(session), 0);
+  setTimeout(() => { loadWallet(session); loadCommunity(session); }, 0);
 });
 async function submitAuth(event, action) {
   event.preventDefault();
@@ -312,5 +312,26 @@ el("logoutButton").addEventListener("click", async () => {
   try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Errore: "+error.message); }
 });
 </script>
-</body>
+<script>
+async function loadCommunity(session) {
+ const feed=el("communityFeed"); feed.replaceChildren();
+ if(!session){el("communityStatus").textContent="Accedi per leggere e pubblicare.";return;}
+ const {data,error}=await supabaseClient.from("community_posts").select("body,created_at").order("created_at",{ascending:false}).limit(50);
+ if(error){el("communityStatus").textContent=error.message;return;}
+ el("communityStatus").textContent=data.length?"":"Nessun messaggio.";
+ for(const post of data){const p=document.createElement("p");p.textContent=new Date(post.created_at).toLocaleString("it-IT")+" — "+post.body;feed.append(p);}
+}
+el("communityPublish").addEventListener("click",async()=>{
+ const button=el("communityPublish"),body=el("communityBody").value.trim();
+ if(!body)return;
+ button.disabled=true;
+ try{
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(!session)throw new Error("Accedi prima di pubblicare.");
+ const {error}=await supabaseClient.from("community_posts").insert({body});
+ if(error)throw error;
+ el("communityBody").value="";await loadCommunity(session);
+ }catch(e){el("communityStatus").textContent=e.message;}finally{button.disabled=false;}
+});
+</script></body>
 </html>
