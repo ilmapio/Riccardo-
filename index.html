@@ -165,15 +165,15 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="grid">
 <div class="card">
 <h3>Crediti acquistati</h3>
-<p class="price">—</p>
+<p class="price" id="purchased_credits">—</p>
 </div>
 <div class="card">
 <h3>Crediti bonus</h3>
-<p class="price">—</p>
+<p class="price" id="bonus_credits">—</p>
 </div>
 <div class="card">
 <h3>Crediti vinti</h3>
-<p class="price">—</p>
+<p class="price" id="won_credits">—</p>
 </div>
 </div>
 <button onclick="pending()">ACQUISTA CREDITI</button>
@@ -275,7 +275,21 @@ function renderSession(session) {
   el("loginForm").hidden = !!session;
   el("signupForm").hidden = !!session;
 }
-supabaseClient?.auth.onAuthStateChange((_event, session) => renderSession(session));
+let walletRequest = 0;
+async function loadWallet(session) {
+  const request = ++walletRequest;
+  const fields = ["purchased_credits","bonus_credits","won_credits"];
+  fields.forEach(id => el(id).textContent = "—");
+  if (!session) return;
+  const {data,error} = await supabaseClient.from("wallets").select(fields.join(",")).eq("user_id",session.user.id).single();
+  if (request !== walletRequest) return;
+  if (error) { msg("Portafoglio non disponibile: " + error.message); return; }
+  fields.forEach(id => el(id).textContent = String(data[id]));
+}
+supabaseClient?.auth.onAuthStateChange((_event, session) => {
+  renderSession(session);
+  setTimeout(() => loadWallet(session), 0);
+});
 async function submitAuth(event, action) {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button");
