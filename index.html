@@ -210,22 +210,17 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="account">
-<h2>AREA PERSONALE</h2>
+<h2>AREA PERSONALE</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><p id="sessionEmail"></p><button id="logoutButton">ESCI</button></div>
 <div class="grid">
 
 <div class="card">
 <h3>ACCEDI</h3>
-<input type="email" placeholder="Email">
-<input type="password" placeholder="Password">
-<button onclick="pending()">ACCEDI</button>
+<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">ACCEDI</button></form>
 </div>
 
 <div class="card">
 <h3>REGISTRATI</h3>
-<input type="text" placeholder="Nome e cognome">
-<input type="email" placeholder="Email">
-<input type="password" placeholder="Password">
-<button onclick="pending()">CREA ACCOUNT</button>
+<form id="signupForm"><input id="signupName" type="text" placeholder="Nome e cognome" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimo 6 caratteri)" required minlength="6" autocomplete="new-password"><button type="submit">CREA ACCOUNT</button></form>
 </div>
 
 </div>
@@ -271,6 +266,36 @@ async function verificaConnessione() {
   }
 }
 verificaConnessione();
+const el = id => document.getElementById(id);
+const msg = value => { el("authMessage").textContent = value; };
+function renderSession(session) {
+  el("sessionPanel").hidden = !session;
+  el("sessionEmail").textContent = session ? "Accesso effettuato: " + session.user.email : "";
+  el("loginForm").hidden = !!session;
+  el("signupForm").hidden = !!session;
+}
+supabaseClient.auth.onAuthStateChange((_event, session) => renderSession(session));
+async function submitAuth(event, action) {
+  event.preventDefault();
+  const button = event.currentTarget.querySelector("button");
+  button.disabled = true;
+  msg("Attendere...");
+  try { await action(); } catch (error) { msg("Errore: " + error.message); }
+  finally { button.disabled = false; }
+}
+el("loginForm").addEventListener("submit", event => submitAuth(event, async () => {
+  const {error} = await supabaseClient.auth.signInWithPassword({email:el("loginEmail").value.trim(),password:el("loginPassword").value});
+  if(error) throw error;
+  el("loginForm").reset(); msg("Accesso effettuato.");
+}));
+el("signupForm").addEventListener("submit", event => submitAuth(event, async () => {
+  const {data,error} = await supabaseClient.auth.signUp({email:el("signupEmail").value.trim(),password:el("signupPassword").value,options:{data:{full_name:el("signupName").value.trim()},emailRedirectTo:location.origin+location.pathname}});
+  if(error) throw error;
+  el("signupForm").reset(); msg(data.session ? "Registrazione completata." : "Controlla la tua email per confermare la registrazione.");
+}));
+el("logoutButton").addEventListener("click", async () => {
+  try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Errore: "+error.message); }
+});
 </script>
 </body>
 </html>
