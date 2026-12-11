@@ -1,1 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEVEN ELEVEN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;border-bottom:2px solid #d4af37}
+h1{color:#d4af37;font-size:40px;letter-spacing:4px}
+h2,h3{color:#d4af37}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#171717;padding:10px}
+nav a{color:#d4af37;padding:12px;text-decoration:none}
+section{padding:35px 20px;max-width:1200px;margin:auto}
+.hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#090909,#302710,#090909)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#151515;border:1px solid #d4af37;border-radius:12px;padding:25px;text-align:center}
+button{background:#d4af37;color:black;border:0;border-radius:6px;padding:14px 22px;font-weight:bold;cursor:pointer;margin:8px}
+input,textarea{width:100%;padding:14px;margin:8px 0;background:#222;color:white;border:1px solid #777;border-radius:5px}
+.price{font-size:30px;color:#d4af37;font-weight:bold}
+footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
+.flags{font-size:23px}
+.notice{color:#bbb;font-size:14px}
+</style>
+</head>
+<body>
 
+<header>
+<div class="flags">🇮🇹 🇬🇧 🇫🇷 🇪🇸 🇩🇪 🇷🇺 🇸🇦 🇨🇳</div>
+<h1>SEVEN ELEVEN</h1>
+<p>SPORT ANALYSIS & CONSULTING</p>
+<small>Powered by Sport&show business srl</small>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#games">Pronostici</a>
+<a href="#ranking">Classifica</a>
+<a href="#subscriptions">Abbonamenti</a>
+<a href="#wallet">Crediti</a>
+<a href="#community">Community</a>
+<a href="#chat">Chat privata</a>
+<a href="#account">Area personale</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>LA TUA PASSIONE. LA TUA COMPETENZA. LA TUA SFIDA.</h2>
+<p>Analisi, informazione e comunicazione nel mondo dello sport.</p>
+<button onclick="go('account')">REGISTRATI</button>
+<button onclick="go('games')">SCOPRI LE SFIDE</button>
+</section>
+
+<section id="games">
+<h2>LE SFIDE SEVEN ELEVEN</h2>
+<div class="grid">
+
+<div class="card">
+<h3>🏆 GOLDEN 11</h3>
+<p>10 pronostici Serie A + Jolly</p>
+<p>Quota: 1 credito</p>
+<p class="price">2.500</p>
+<p>Jackpot iniziale</p>
+<button onclick="pending()">PARTECIPA</button>
+</div>
+
+<div class="card">
+<h3>🥈 MAGIC SEVEN</h3>
+<p>6 pronostici + Jolly</p>
+<p>Quota: 5 crediti</p>
+<p class="price">5.000</p>
+<p>Jackpot iniziale</p>
+<button onclick="pending()">PARTECIPA</button>
+</div>
+
+<div class="card">
+<h3>🥉 SUPER 3</h3>
+<p>3 risultati esatti</p>
+<p>Quota: 10 crediti</p>
+<p class="price">1.000</p>
+<p>Jackpot iniziale</p>
+<button onclick="pending()">PARTECIPA</button>
+</div>
+
+<div class="card">
+<h3>HEAD TO HEAD</h3>
+<p>Sfida individuale 1 contro 1</p>
+<p>15 crediti a partecipante</p>
+<button onclick="pending()">SFIDA</button>
+</div>
+
+<div class="card">
+<h3>TEAM CHALLENGE</h3>
+<p>Sfida a squadre 2 contro 2</p>
+<p>15 crediti a partecipante</p>
+<button onclick="pending()">CREA SQUADRA</button>
+</div>
+
+</div>
+</section>
+
+<section id="ranking">
+<h2>CLASSIFICA GENERALE</h2>
+<div class="card">
+<p>Classifica settimanale e stagionale</p>
+<p>In attesa del collegamento al database.</p>
+</div>
+</section>
+
+<section id="subscriptions">
+<h2>ABBONAMENTI</h2>
+<div class="grid">
+
+<div class="card">
+<h3>BASE MENSILE</h3>
+<p class="price">€10</p>
+<p>Promozione fino al 31/12/2026</p>
+<p>Prezzo ordinario €30/mese</p>
+<button onclick="pending()">ABBONATI</button>
+</div>
+
+<div class="card">
+<h3>TRIMESTRALE</h3>
+<p class="price">€69,99</p>
+<button onclick="pending()">ABBONATI</button>
+</div>
+
+<div class="card">
+<h3>SEMESTRALE</h3>
+<p class="price">€99,99</p>
+<button onclick="pending()">ABBONATI</button>
+</div>
+
+<div class="card">
+<h3>ANNUALE</h3>
+<p class="price">€149,99</p>
+<p>3 giorni di vacanza per 2 persone</p>
+<button onclick="pending()">ABBONATI</button>
+</div>
+
+<div class="card">
+<h3>PREMIUM</h3>
+<p class="price">€249,99</p>
+<p>250 crediti bonus</p>
+<p>1 ora mensile di chat privata</p>
+<button onclick="pending()">ABBONATI</button>
+</div>
+
+<div class="card">
+<h3>PLATINUM</h3>
+<p class="price">€999</p>
+<p>Tutti i vantaggi Premium</p>
+<p>Una settimana a Cipro per 2 persone</p>
+<p>Nissi Bliss Luxury Villa</p>
+<p>Tessera VIP annuale</p>
+<p>Voli esclusi. Secondo disponibilità.</p>
+<button onclick="pending()">ABBONATI</button>
+</div>
+
+</div>
+</section>
+
+<section id="wallet">
+<h2>PORTAFOGLIO CREDITI</h2>
+<div class="grid">
+<div class="card">
+<h3>Crediti acquistati</h3>
+<p class="price">—</p>
+</div>
+<div class="card">
+<h3>Crediti bonus</h3>
+<p class="price">—</p>
+</div>
+<div class="card">
+<h3>Crediti vinti</h3>
+<p class="price">—</p>
+</div>
+</div>
+<button onclick="pending()">ACQUISTA CREDITI</button>
+<button onclick="pending()">RICHIEDI CONVERSIONE</button>
+</section>
+
+<section id="community">
+<h2>COMMUNITY</h2>
+<div class="card">
+<p>Discussioni, analisi e confronto sportivo.</p>
+<textarea placeholder="Scrivi un messaggio"></textarea>
+<button onclick="pending()">PUBBLICA</button>
+</div>
+</section>
+
+<section id="chat">
+<h2>CHAT PRIVATA</h2>
+<div class="card">
+<h3>Riccardo Mazzola</h3>
+<p>Consulenza e analisi calcistica</p>
+<p>1 credito al minuto</p>
+<button onclick="pending()">AVVIA CHAT</button>
+</div>
+</section>
+
+<section>
+<h2>CHI SIAMO</h2>
+<div class="card">
+<h3>RICCARDO MAZZOLA</h3>
+<p>Oltre 40 anni nel mondo del calcio.</p>
+<p>Direttore sportivo diplomato a Coverciano con 110 e lode.</p>
+<p>Scouting, consulenza, analisi tecnica e cultura calcistica.</p>
+</div>
+</section>
+
+<section id="account">
+<h2>AREA PERSONALE</h2>
+<div class="grid">
+
+<div class="card">
+<h3>ACCEDI</h3>
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="pending()">ACCEDI</button>
+</div>
+
+<div class="card">
+<h3>REGISTRATI</h3>
+<input type="text" placeholder="Nome e cognome">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="pending()">CREA ACCOUNT</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>PORTA UN AMICO</h2>
+<div class="card">
+<p>Ricevi 10 crediti bonus secondo il regolamento.</p>
+<button onclick="pending()">INVITA UN AMICO</button>
+</div>
+</section>
+
+<footer>
+<h3>SEVEN ELEVEN</h3>
+<p>Powered by Sport&show business srl</p>
+<p>Regolamento | Privacy | Termini e condizioni</p>
+<p>© 2026 SEVEN ELEVEN</p>
+<p class="notice">Versione dimostrativa. Servizi non ancora attivi.</p>
+</footer>
+
+<script>
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function pending(){
+alert("Funzione disponibile dopo il collegamento al database e i test operativi.");
+}
+</script>
+
+</body>
+</html>
