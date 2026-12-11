@@ -252,7 +252,8 @@ alert("Funzione disponibile dopo il collegamento al database e i test operativi.
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const supabaseClient = window.supabase.createClient(
+if (!window.supabase) { document.getElementById("authMessage").textContent = "Servizio di autenticazione non caricato. Ricarica la pagina."; }
+const supabaseClient = window.supabase?.createClient(
 "https://yprzyibumflsqzailalm.supabase.co",
 "sb_publishable_UdvqA7-kCYORIRi_YkmvqA_QxD6cWmb"
 );
@@ -265,7 +266,7 @@ async function verificaConnessione() {
     console.error("Errore Supabase:", error.message);
   }
 }
-verificaConnessione();
+if (supabaseClient) verificaConnessione();
 const el = id => document.getElementById(id);
 const msg = value => { el("authMessage").textContent = value; };
 function renderSession(session) {
@@ -274,13 +275,13 @@ function renderSession(session) {
   el("loginForm").hidden = !!session;
   el("signupForm").hidden = !!session;
 }
-supabaseClient.auth.onAuthStateChange((_event, session) => renderSession(session));
+supabaseClient?.auth.onAuthStateChange((_event, session) => renderSession(session));
 async function submitAuth(event, action) {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button");
   button.disabled = true;
   msg("Attendere...");
-  try { await action(); } catch (error) { msg("Errore: " + error.message); }
+  try { if (!supabaseClient) throw new Error("Servizio di autenticazione non disponibile. Ricarica la pagina."); await action(); } catch (error) { msg("Errore: " + error.message); }
   finally { button.disabled = false; }
 }
 el("loginForm").addEventListener("submit", event => submitAuth(event, async () => {
@@ -291,7 +292,7 @@ el("loginForm").addEventListener("submit", event => submitAuth(event, async () =
 el("signupForm").addEventListener("submit", event => submitAuth(event, async () => {
   const {data,error} = await supabaseClient.auth.signUp({email:el("signupEmail").value.trim(),password:el("signupPassword").value,options:{data:{full_name:el("signupName").value.trim()},emailRedirectTo:location.origin+location.pathname}});
   if(error) throw error;
-  el("signupForm").reset(); msg(data.session ? "Registrazione completata." : "Controlla la tua email per confermare la registrazione.");
+  el("signupForm").reset(); msg(data.session ? "Registrazione completata." : "Se la registrazione è disponibile per questo indirizzo, riceverai una email di conferma. Controlla anche lo spam.");
 }));
 el("logoutButton").addEventListener("click", async () => {
   try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Errore: "+error.message); }
