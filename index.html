@@ -255,6 +255,22 @@ function pending(){
 alert("Funzione disponibile dopo il collegamento al database e i test operativi.");
 }
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = window.supabase.createClient(
+"https://yprzyibumflsqzailalm.supabase.co",
+"sb_publishable_UdvqA7-kCYORIRi_YkmvqA_QxD6cWmb"
+);
+async function verificaConnessione() {
+  try {
+    const { error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    console.log("Supabase inizializzato");
+  } catch (error) {
+    console.error("Errore Supabase:", error.message);
+  }
+}
+verificaConnessione();
+</script>
 </body>
 </html>
