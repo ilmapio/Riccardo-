@@ -62,7 +62,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>Quota: 1 credito</p>
 <p class="price">2.500</p>
 <p>Jackpot iniziale</p>
-<button onclick="pending()">PARTECIPA</button>
+<button onclick="openGolden()">PARTECIPA</button>
 </div>
 
 <div class="card">
@@ -100,6 +100,11 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
+<section id="goldenEntry" hidden>
+<h2>GOLDEN 11 — SCHEDINA DIMOSTRATIVA</h2>
+<p>Prova di compilazione: nessun credito verrà scalato. Il calendario ufficiale non è ancora collegato.</p>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly — primo marcatore</label><input id="goldenJolly" required placeholder="Nome del giocatore"><button type="submit">VERIFICA SCHEDINA</button><p id="goldenStatus" role="status"></p></form>
+</section>
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
 <div class="card">
@@ -350,5 +355,17 @@ el("communityPublish").addEventListener("click",async()=>{
  el("communityBody").value="";await loadCommunity(session);
  }catch(e){el("communityStatus").textContent=e.message;}finally{button.disabled=false;}
 });
+function openGolden(){
+ const section=el("goldenEntry"), matches=el("goldenMatches");
+ if(!matches.children.length){
+ for(let i=1;i<=10;i++){
+ const label=document.createElement("label");label.textContent="Partita "+i+" (dimostrativa)";
+ const select=document.createElement("select");select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
+ for(const [value,name] of [["","Scegli pronostico"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
+ label.append(select);matches.append(label);
+ }}
+ section.hidden=false;go("goldenEntry");
+}
+el("goldenForm").addEventListener("submit",event=>{event.preventDefault();el("goldenStatus").textContent="Schedina dimostrativa completa. Nessuna partecipazione registrata e nessun credito scalato.";});
 </script></body>
 </html>
