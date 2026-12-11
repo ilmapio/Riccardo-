@@ -12,6 +12,7 @@ h1{color:#d4af37;font-size:40px;letter-spacing:4px}
 h2,h3{color:#d4af37}
 nav{display:flex;flex-wrap:wrap;justify-content:center;background:#171717;padding:10px}
 nav a{color:#d4af37;padding:12px;text-decoration:none}
+[hidden]{display:none!important}
 section{padding:35px 20px;max-width:1200px;margin:auto}
 .hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#090909,#302710,#090909)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
@@ -38,9 +39,9 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <a href="#games">Pronostici</a>
 <a href="#ranking">Classifica</a>
 <a href="#subscriptions">Abbonamenti</a>
-<a href="#wallet">Crediti</a>
-<a href="#community">Community</a>
-<a href="#chat">Chat privata</a>
+<a href="#wallet" data-protected-link>Crediti</a>
+<a href="#community" data-protected-link>Community</a>
+<a href="#chat" data-protected-link>Chat privata</a>
 <a href="#account">Area personale</a>
 </nav>
 
@@ -160,7 +161,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
-<section id="wallet">
+<section id="wallet" data-protected>
 <h2>PORTAFOGLIO CREDITI</h2>
 <div class="grid">
 <div class="card">
@@ -180,7 +181,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <button onclick="pending()">RICHIEDI CONVERSIONE</button>
 </section>
 
-<section id="community">
+<section id="community" data-protected>
 <h2>COMMUNITY</h2>
 <div class="card">
 <p>Discussioni, analisi e confronto sportivo.</p>
@@ -189,7 +190,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
-<section id="chat">
+<section id="chat" data-protected>
 <h2>CHAT PRIVATA</h2>
 <div class="card">
 <h3>Riccardo Mazzola</h3>
@@ -244,10 +245,12 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <script>
 function go(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  const target=document.getElementById(id);
+  if(target?.hasAttribute("data-protected") && target.hidden){document.getElementById("account").scrollIntoView({behavior:"smooth"});return;}
+  target?.scrollIntoView({behavior:"smooth"});
 }
 function pending(){
-alert("Funzione disponibile dopo il collegamento al database e i test operativi.");
+alert("Funzione non ancora attiva.");
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -274,7 +277,11 @@ function renderSession(session) {
   el("sessionEmail").textContent = session ? "Accesso effettuato: " + session.user.email : "";
   el("loginForm").hidden = !!session;
   el("signupForm").hidden = !!session;
+  document.querySelectorAll("[data-protected]").forEach(node => node.hidden = !session);
+  document.querySelectorAll("[data-protected-link]").forEach(node => node.hidden = !session);
 }
+// Revalidate the authenticated user on each fresh page load.
+// Route visibility improves UX; the database RLS is the security boundary.
 let walletRequest = 0;
 async function loadWallet(session) {
   const request = ++walletRequest;
@@ -286,10 +293,20 @@ async function loadWallet(session) {
   if (error) { msg("Portafoglio non disponibile: " + error.message); return; }
   fields.forEach(id => el(id).textContent = String(data[id]));
 }
+renderSession(null);
 supabaseClient?.auth.onAuthStateChange((_event, session) => {
   renderSession(session);
   setTimeout(() => { loadWallet(session); loadCommunity(session); }, 0);
 });
+if(supabaseClient){
+  supabaseClient.auth.getUser().then(({data,error})=>{
+    if(error || !data.user){
+      renderSession(null);
+      loadWallet(null);
+      loadCommunity(null);
+    }
+  }).catch(()=>{renderSession(null);loadWallet(null);loadCommunity(null);});
+}
 async function submitAuth(event, action) {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button");
