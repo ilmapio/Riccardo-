@@ -366,10 +366,12 @@ el("logoutButton").addEventListener("click", async () => {
 });
 </script>
 <script>
+let communityRequest=0;
 async function loadCommunity(session) {
- const feed=el("communityFeed"); feed.replaceChildren();
+ const feed=el("communityFeed"); feed.replaceChildren(); const request=++communityRequest;
  if(!session){el("communityStatus").textContent="Accedi per leggere e pubblicare.";return;}
  const {data,error}=await supabaseClient.from("community_posts").select("body,created_at").order("created_at",{ascending:false}).limit(50);
+ if(request!==communityRequest)return;
  if(error){el("communityStatus").textContent=error.message;return;}
  el("communityStatus").textContent=data.length?"":"Nessun messaggio.";
  for(const post of data){const p=document.createElement("p");p.textContent=new Date(post.created_at).toLocaleString("it-IT")+" — "+post.body;feed.append(p);}
