@@ -448,7 +448,12 @@ async function loadGoldenScores(){
   if(request!==goldenScoresRequest)return;
   if(error)throw error;
   status.textContent=data.length?"Punteggi aggiornati dai risultati ufficiali.":"Nessuna schedina registrata.";
-  for(const item of data){const p=document.createElement("p");p.textContent=item.code+" — "+item.ordinary_points+"/10 pronostici corretti"+(item.completed_matches===10?(item.jolly_points===1?" + Jolly = "+item.correct_picks+"/11":" — totale "+item.correct_picks+" punti")+" — definitivo":" — "+item.completed_matches+"/10 conclusi, in attesa dei risultati");target.append(p);}
+  if(!data.length)return;
+  const {data:entries,error:entriesError}=await supabaseClient.from("golden_demo_entries").select("code,jolly").eq("user_id",user.id).in("code",data.map(item=>item.code));
+  if(request!==goldenScoresRequest)return;
+  if(entriesError)throw entriesError;
+  const byCode=new Map(entries.map(e=>[e.code,e]));
+  for(const item of data){const p=document.createElement("p");const entry=byCode.get(item.code);const hasJolly=!!entry?.jolly;const done=Number(item.completed_matches)===10;const ordinary=Number(item.ordinary_points);const bonus=Number(item.jolly_points);const valid=hasJolly&&/^\d+$/.test(String(entry.jolly));p.textContent=item.code+" — "+ordinary+"/10 pronostici corretti"+(!entry?" — Jolly non verificabile":hasJolly?(valid?(done&&item.jolly_points!=null?" — Jolly: "+(bonus===1?"indovinato":"non indovinato")+" — totale "+(ordinary+bonus)+"/11":" — Jolly in attesa"):" — Jolly precedente non confrontabile"):" — totale "+ordinary+"/10 (senza Jolly)")+(done?" — 10 partite concluse":" — "+item.completed_matches+"/10 conclusi, in attesa dei risultati");target.append(p);}
  }catch(e){if(request===goldenScoresRequest)status.textContent="Impossibile caricare i punteggi. Riprova.";}
 }
 document.getElementById("refreshGoldenScores").addEventListener("click",loadGoldenScores);
