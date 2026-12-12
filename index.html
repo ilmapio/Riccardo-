@@ -18,6 +18,7 @@ section{padding:35px 20px;max-width:1200px;margin:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .card{background:#151515;border:1px solid #d4af37;border-radius:12px;padding:25px;text-align:center}
 button{background:#d4af37;color:black;border:0;border-radius:6px;padding:14px 22px;font-weight:bold;cursor:pointer;margin:8px}
+button:disabled{opacity:.55;cursor:not-allowed}
 input,textarea{width:100%;padding:14px;margin:8px 0;background:#222;color:white;border:1px solid #777;border-radius:5px}
 .price{font-size:30px;color:#d4af37;font-weight:bold}
 footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
@@ -59,9 +60,9 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="card">
 <h3>🏆 GOLDEN ELEVEN</h3>
 <p>10 pronostici Serie A — Jolly facoltativo</p>
-<p>Quota: 1 credito senza Jolly / 2 crediti con Jolly</p>
+<p>Demo gratuita: 1 punto senza Jolly / 2 punti con Jolly</p>
 <p class="price">2.500</p>
-<p>Jackpot iniziale</p>
+<p>Jackpot dimostrativo (senza valore economico)</p>
 <button onclick="openGolden()">PARTECIPA</button>
 </div>
 
@@ -70,7 +71,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>6 pronostici + Jolly obbligatorio</p>
 <p>Quota demo: 7 punti virtuali</p>
 <p class="price">1.000</p>
-<p>Jackpot iniziale</p>
+<p>Jackpot dimostrativo (senza valore economico)</p>
 <button onclick="openMagicDemo()">PARTECIPA</button>
 </div>
 
@@ -123,7 +124,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="subscriptions">
-<h2>ABBONAMENTI</h2>
+<h2>ABBONAMENTI</h2><p class="notice">Iscrizione gratuita disponibile. Tutti i piani a pagamento sono in preparazione; nessun acquisto o addebito è attivo.</p>
 <div class="grid">
 
 <div class="card">
@@ -138,20 +139,20 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="card">
 <h3>TRIMESTRALE</h3>
 <p class="price">€59,99</p>
-<button onclick="pending()">ABBONATI</button>
+<button type="button" disabled>NON ANCORA ATTIVO</button>
 </div>
 
 <div class="card">
 <h3>SEMESTRALE</h3>
 <p class="price">€79,99</p>
-<button onclick="pending()">ABBONATI</button>
+<button type="button" disabled>NON ANCORA ATTIVO</button>
 </div>
 
 <div class="card">
 <h3>ANNUALE</h3>
 <p class="price">€249</p>
 <p>Crediti inclusi, senza vacanza</p>
-<button onclick="pending()">ABBONATI</button>
+<button type="button" disabled>NON ANCORA ATTIVO</button>
 </div>
 
 <div class="card">
@@ -159,7 +160,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p class="price">€499</p>
 <p>3 giorni di vacanza per 2 persone</p>
 <p>1 ora mensile di chat privata</p>
-<button onclick="pending()">ABBONATI</button>
+<button type="button" disabled>NON ANCORA ATTIVO</button>
 </div>
 
 <div class="card">
@@ -170,7 +171,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>Nissi Bliss Luxury Villa</p>
 <p>Tessera VIP annuale</p>
 <p>Voli esclusi. Secondo disponibilità.</p>
-<button onclick="pending()">ABBONATI</button>
+<button type="button" disabled>NON ANCORA ATTIVO</button>
 </div>
 
 </div>
@@ -192,8 +193,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p class="price" id="won_credits">—</p>
 </div>
 </div>
-<button onclick="pending()">ACQUISTA CREDITI</button>
-<button onclick="pending()">RICHIEDI CONVERSIONE</button>
+<button type="button" disabled>ACQUISTA CREDITI</button>
+<button type="button" disabled>RICHIEDI CONVERSIONE</button>
 </section>
 
 <section id="community" data-protected hidden>
