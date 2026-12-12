@@ -118,7 +118,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="goldenEntry" hidden>
 <h2>GOLDEN ELEVEN — DEMO GRATUITA</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 punto demo)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 punto demo)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit" disabled>SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICHE GOLDEN 11</h2><p>Solo le schedine GOLDEN 11 partecipano alle classifiche settimanale e stagionale. MAGIC SEVEN e SUPER 3 sono esclusi.</p>
@@ -241,7 +241,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <div class="card">
 <h3>REGISTRATI</h3>
-<form id="signupForm"><input id="signupName" type="text" placeholder="Nome e cognome" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimo 6 caratteri)" required minlength="6" autocomplete="new-password"><button type="submit">CREA ACCOUNT</button></form>
+<form id="signupForm"><input id="signupName" type="text" placeholder="Nome e cognome" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimo 8 caratteri)" required minlength="8" autocomplete="new-password"><button type="submit">CREA ACCOUNT</button></form>
 </div>
 
 </div>
@@ -452,7 +452,7 @@ async function openGolden(){
 
  if(matches.dataset.loading==="1")return;
  matches.dataset.loading="1";status.textContent="Caricamento partite ufficiali...";
- const button=el("goldenForm").querySelector("button");button.disabled=true;
+ const button=el("goldenForm").querySelector('button[type="submit"]');button.disabled=true;
  try{
  if(!supabaseClient)throw new Error("Servizio non disponibile");
  const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
