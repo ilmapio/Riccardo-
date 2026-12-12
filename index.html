@@ -13,6 +13,9 @@ h1{color:#d4af37;font-size:40px;letter-spacing:4px}
 h2,h3{color:#d4af37}
 nav{display:flex;flex-wrap:wrap;justify-content:center;background:#171717;padding:10px}
 nav a{color:#d4af37;padding:12px;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:3px}
+select{max-width:100%;padding:10px;background:#222;color:white;border:1px solid #777;border-radius:5px}
+@media(max-width:480px){h1{font-size:30px;letter-spacing:2px}section{padding:25px 14px}.card{padding:18px}.grid{grid-template-columns:minmax(0,1fr)}nav a{padding:9px}button{max-width:100%}}
 [hidden]{display:none!important}
 section{padding:35px 20px;max-width:1200px;margin:auto}
 .hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#090909,#302710,#090909)}
@@ -257,7 +260,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>Powered by Sport&show business srl</p>
 <p><a href="#demoRules" style="color:#d4af37">Regolamento della demo</a> | <a href="#privacyNotice" style="color:#d4af37">Informazioni sui dati</a></p><details id="demoRules"><summary>Regolamento della demo</summary><p>Le simulazioni sono gratuite. I punti virtuali non hanno valore economico e non sono convertibili. Nessun pagamento o premio reale è disponibile. Le classifiche riguardano esclusivamente GOLDEN 11.</p></details><details id="privacyNotice"><summary>Informazioni sui dati</summary><p>La registrazione utilizza nome, email e credenziali per autenticare l’utente. Lo storico delle simulazioni e i messaggi pubblicati sono conservati tramite Supabase. Non inserire dati personali nei messaggi della community. L’informativa completa e i termini definitivi devono essere pubblicati prima dell’attivazione commerciale.</p></details>
 <p>© 2026 SEVEN ELEVEN</p>
-<p class="notice">Versione dimostrativa. Servizi non ancora attivi.</p>
+<p class="notice">Versione dimostrativa gratuita. Servizi commerciali non ancora attivi.</p>
 </footer>
 
 <script>
