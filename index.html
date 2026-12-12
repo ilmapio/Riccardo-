@@ -102,7 +102,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <section id="goldenEntry" hidden>
 <h2>GOLDEN 11 — SCHEDINA DIMOSTRATIVA</h2>
-<p>Prova di compilazione: nessun credito verrà scalato. Il calendario ufficiale non è ancora collegato.</p>
+<p>Prova di compilazione: nessun credito verrà scalato. Le squadre e gli abbinamenti sono esempi, non il calendario ufficiale.</p>
 <form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly — primo marcatore</label><input id="goldenJolly" required placeholder="Nome del giocatore"><button type="submit">VERIFICA SCHEDINA</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
@@ -358,8 +358,9 @@ el("communityPublish").addEventListener("click",async()=>{
 function openGolden(){
  const section=el("goldenEntry"), matches=el("goldenMatches");
  if(!matches.children.length){
- for(let i=1;i<=10;i++){
- const label=document.createElement("label");label.textContent="Partita "+i+" (dimostrativa)";
+ const fixtures=[["Inter","Torino"],["Milan","Roma"],["Juventus","Napoli"],["Lazio","Fiorentina"],["Atalanta","Bologna"],["Genoa","Udinese"],["Como","Parma"],["Cagliari","Lecce"],["Squadra A","Squadra B"],["Squadra C","Squadra D"]];
+ for(const [home,away] of fixtures){
+ const label=document.createElement("label");label.textContent=home+" — "+away+" (esempio)";
  const select=document.createElement("select");select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
  for(const [value,name] of [["","Scegli pronostico"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
  label.append(select);matches.append(label);
@@ -379,7 +380,6 @@ goldenForm.addEventListener("submit",event=>{
  status.textContent=message;
  status.style.cssText="padding:16px;border:1px solid #d4af37;color:#fff;background:#222;border-radius:6px";
  status.scrollIntoView({block:"center"});
- alert(message);
 });
 </script></body>
 </html>
