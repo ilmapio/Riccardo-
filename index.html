@@ -71,7 +71,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>Quota: 5 crediti</p>
 <p class="price">2.500</p>
 <p>Jackpot iniziale</p>
-<button onclick="pending()">PARTECIPA</button>
+<button onclick="openMagicDemo()">PARTECIPA</button>
 </div>
 
 <div class="card">
@@ -100,6 +100,11 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
+<section id="magicDemo" hidden>
+<h2>MAGIC SEVEN — TEST GRATUITO — 14ª giornata</h2>
+<p>Simulazione storica senza crediti, premi o classifica ufficiale. Scegli sei partite e il Jolly (partita con più gol).</p>
+<form id="magicDemoForm"><div id="magicDemoMatches"></div><label>Jolly <select id="magicDemoJolly" required></select></label><p><button type="submit" disabled>VERIFICA RISULTATI</button></p></form><p id="magicDemoStatus" role="status"></p>
+</section>
 <section id="goldenEntry" hidden>
 <h2>GOLDEN 11 — DEMO GRATUITA</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
@@ -353,6 +358,29 @@ el("communityPublish").addEventListener("click",async()=>{
  if(error)throw error;
  el("communityBody").value="";await loadCommunity(session);
  }catch(e){el("communityStatus").textContent=e.message;}finally{button.disabled=false;}
+});
+let magicDemoFixtures=[];
+async function openMagicDemo(){
+ const section=el("magicDemo"),status=el("magicDemoStatus"),target=el("magicDemoMatches"),form=el("magicDemoForm"),jolly=el("magicDemoJolly");
+ section.hidden=false;go("magicDemo");form.querySelector("button").disabled=true;target.replaceChildren();jolly.replaceChildren(new Option("Scegli Jolly",""));status.textContent="Caricamento 14ª giornata...";
+ try{
+ const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
+ if(error)throw error;
+ const ms=(data?.matches||[]).filter(m=>Number(m.matchday)===14&&m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away));
+ if(ms.length!==10||new Set(ms.map(m=>m.id)).size!==10)throw Error("La fonte non restituisce tutte le dieci partite concluse della 14ª giornata.");
+ magicDemoFixtures=ms;
+ for(const m of ms){const name=m.homeTeam.name+" — "+m.awayTeam.name;const label=document.createElement("label");label.textContent=name;const select=document.createElement("select");select.dataset.matchId=String(m.id);select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";for(const [v,t] of [["","Non selezionata"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]])select.add(new Option(t,v));label.append(select);target.append(label);jolly.add(new Option(name,String(m.id)));}
+ status.textContent="14ª giornata: scegli esattamente sei pronostici.";form.querySelector("button").disabled=false;
+ }catch(e){status.textContent="Errore: "+e.message;}
+}
+el("magicDemoForm").addEventListener("submit",e=>{
+ e.preventDefault();const status=el("magicDemoStatus"),picks=[...el("magicDemoMatches").querySelectorAll("select")].filter(s=>s.value);
+ if(picks.length!==6){status.textContent="Seleziona esattamente sei pronostici.";return;}
+ const total=m=>m.score.fullTime.home+m.score.fullTime.away;
+ const correct=picks.filter(s=>{const m=magicDemoFixtures.find(m=>String(m.id)===s.dataset.matchId);const {home,away}=m.score.fullTime;return s.value===(home>away?"1":home<away?"2":"X");}).length;
+ const j=magicDemoFixtures.find(m=>String(m.id)===el("magicDemoJolly").value);if(!j)return;
+ const bonus=Number(total(j)===Math.max(...magicDemoFixtures.map(total)));
+ status.textContent="Risultato test: "+correct+"/6 pronostici corretti; Jolly "+(bonus?"indovinato":"non indovinato")+"; totale "+(correct+bonus)+"/7.";
 });
 async function openGolden(){
  const section=el("goldenEntry"), matches=el("goldenMatches"), status=el("goldenStatus");
