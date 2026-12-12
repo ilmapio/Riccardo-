@@ -76,11 +76,11 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <div class="card">
 <h3>🥉 SUPER 3</h3>
-<p>Risultati esatti + Jolly obbligatorio</p>
+<p>Tre risultati esatti — demo gratuita</p>
 <p>Quota demo: 3 punti virtuali</p>
 <p class="price">500</p>
 <p>Jackpot dimostrativo (senza valore economico)</p>
-<button onclick="pending()">PARTECIPA</button>
+<button onclick="openSuperDemo()">PARTECIPA</button>
 </div>
 
 <div class="card">
@@ -100,6 +100,11 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
+<section id="superDemo" hidden>
+<h2>SUPER 3 — ESERCIZIO GRATUITO — 14ª giornata</h2>
+<p>Scegli tre partite e prova a indovinare i risultati esatti. Nessun costo, premio, credito o conversione.</p>
+<form id="superDemoForm"><div id="superDemoMatches"></div><button type="submit" disabled>VERIFICA RISULTATI</button></form><p id="superDemoStatus" role="status"></p>
+</section>
 <section id="magicDemo" hidden>
 <h2>MAGIC SEVEN — TEST GRATUITO — 14ª giornata</h2>
 <p>Simulazione storica senza crediti, premi o classifica ufficiale. Scegli sei partite e il Jolly obbligatorio (partita con più gol). Quota dimostrativa: 7 punti virtuali, senza addebiti. Premi esclusivamente dimostrativi, senza valore economico.</p>
@@ -361,6 +366,25 @@ el("communityPublish").addEventListener("click",async()=>{
  }catch(e){el("communityStatus").textContent=e.message;}finally{button.disabled=false;}
 });
 let magicDemoFixtures=[];
+let superFixtures=[];
+async function openSuperDemo(){
+ const section=el("superDemo"), target=el("superDemoMatches"), status=el("superDemoStatus"), button=el("superDemoForm").querySelector("button");
+ section.hidden=false;go("superDemo");target.replaceChildren();button.disabled=true;status.textContent="Caricamento...";
+ try{
+ const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
+ if(error)throw error;
+ superFixtures=(data?.matches||[]).filter(m=>Number(m.matchday)===14&&m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away));
+ if(superFixtures.length!==10||new Set(superFixtures.map(m=>m.id)).size!==10)throw Error("Risultati completi non disponibili.");
+ for(const m of superFixtures){const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;const input=document.createElement("input");input.type="text";input.placeholder="Es. 2-1 (oppure lascia vuoto)";input.dataset.matchId=String(m.id);input.maxLength=7;input.style.cssText="display:block;width:100%;margin:8px 0";label.append(input);target.append(label);}
+ status.textContent="Compila esattamente tre risultati.";button.disabled=false;
+ }catch(e){status.textContent="Errore: "+e.message;}
+}
+el("superDemoForm").addEventListener("submit",e=>{
+ e.preventDefault();const status=el("superDemoStatus"),picks=[...el("superDemoMatches").querySelectorAll("input")].filter(i=>i.value.trim());
+ if(picks.length!==3||picks.some(i=>!/^\d{1,2}\s*-\s*\d{1,2}$/.test(i.value.trim()))){status.textContent="Inserisci tre risultati nel formato 2-1.";return;}
+ const correct=picks.filter(i=>{const m=superFixtures.find(m=>String(m.id)===i.dataset.matchId);const [h,a]=i.value.split("-").map(Number);return h===m.score.fullTime.home&&a===m.score.fullTime.away;}).length;
+ status.textContent="Risultati esatti: "+correct+"/3. Esercizio gratuito, nessun premio.";
+});
 async function openMagicDemo(){
  const section=el("magicDemo"),status=el("magicDemoStatus"),target=el("magicDemoMatches"),form=el("magicDemoForm"),jolly=el("magicDemoJolly");
  section.hidden=false;go("magicDemo");form.querySelector("button").disabled=true;target.replaceChildren();jolly.replaceChildren(new Option("Scegli Jolly",""));status.textContent="Caricamento 14ª giornata...";
