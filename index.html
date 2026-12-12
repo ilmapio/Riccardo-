@@ -58,8 +58,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <div class="card">
 <h3>🏆 GOLDEN 11</h3>
-<p>10 pronostici Serie A + Jolly</p>
-<p>Quota: 1 credito</p>
+<p>10 pronostici Serie A — Jolly facoltativo</p>
+<p>Quota: 1 credito senza Jolly / 2 crediti con Jolly</p>
 <p class="price">2.500</p>
 <p>Jackpot iniziale</p>
 <button onclick="openGolden()">PARTECIPA</button>
@@ -103,7 +103,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="goldenEntry" hidden>
 <h2>GOLDEN 11 — 15ª GIORNATA SERIE A</h2>
 <p>Calendario ufficiale: 11–14 dicembre 2026. Solo prova di compilazione: nessun credito verrà scalato. Turno già iniziato. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly — primo marcatore</label><input id="goldenJolly" required placeholder="Nome del giocatore"><button type="submit">VERIFICA SCHEDINA</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — primo marcatore (+1 credito)</label><input id="goldenJolly" placeholder="Nome del giocatore (facoltativo)"><p id="goldenCost" aria-live="polite">Costo: 1 credito</p><button type="submit">VERIFICA SCHEDINA</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
@@ -384,14 +384,16 @@ async function openGolden(){
 }
 const goldenForm=el("goldenForm");
 goldenForm.noValidate=true;
+el("goldenJolly").addEventListener("input",()=>{el("goldenCost").textContent=el("goldenJolly").value.trim()?"Costo: 2 crediti":"Costo: 1 credito";});
 goldenForm.addEventListener("submit",event=>{
  event.preventDefault();
  const picks=[...el("goldenMatches").querySelectorAll("select")];
  const missing=picks.findIndex(s=>!s.value);
  const jolly=el("goldenJolly").value.trim();
  const status=el("goldenStatus");
- const valid=picks.length===10 && missing===-1 && !!jolly;
- const message=valid?"Schedina dimostrativa verificata: 10 pronostici e Jolly. Nessun credito scalato.":missing!==-1?"Completa il pronostico della partita "+(missing+1)+".":"Completa tutti i pronostici e il Jolly.";
+ const valid=picks.length===10 && missing===-1;
+ const cost=jolly?2:1;
+ const message=valid?"Schedina dimostrativa verificata: 10 pronostici"+(jolly?" e Jolly":" senza Jolly")+". Costo: "+cost+(cost===1?" credito.":" crediti.")+" Nessun credito scalato.":missing!==-1?"Completa il pronostico della partita "+(missing+1)+".":"Completa tutti i pronostici.";
  status.textContent=message;
  status.style.cssText="padding:16px;border:1px solid #d4af37;color:#fff;background:#222;border-radius:6px";
  status.scrollIntoView({block:"center"});
