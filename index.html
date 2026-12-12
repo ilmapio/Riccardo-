@@ -355,17 +355,32 @@ el("communityPublish").addEventListener("click",async()=>{
  el("communityBody").value="";await loadCommunity(session);
  }catch(e){el("communityStatus").textContent=e.message;}finally{button.disabled=false;}
 });
-function openGolden(){
- const section=el("goldenEntry"), matches=el("goldenMatches");
- if(!matches.children.length){
- const fixtures=[["Udinese","Frosinone"],["Cagliari","Venezia"],["Lecce","Sassuolo"],["Como","Bologna"],["Lazio","Roma"],["Inter","Torino"],["Parma","Fiorentina"],["Napoli","Milan"],["Atalanta","Genoa"],["Juventus","Monza"]];
- for(const [home,away] of fixtures){
- const label=document.createElement("label");label.textContent=home+" — "+away;
- const select=document.createElement("select");select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
+async function openGolden(){
+ const section=el("goldenEntry"), matches=el("goldenMatches"), status=el("goldenStatus");
+ section.hidden=false;go("goldenEntry");
+ if(matches.querySelectorAll("select").length===10)return;
+ if(matches.dataset.loading==="1")return;
+ matches.dataset.loading="1";status.textContent="Caricamento partite ufficiali...";
+ const button=el("goldenForm").querySelector("button");button.disabled=true;
+ try{
+ if(!supabaseClient)throw new Error("Servizio non disponibile");
+ const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
+ if(error)throw error;
+ if(!Array.isArray(data?.matches))throw new Error("Calendario non disponibile");
+ const groups=new Map();
+ for(const m of data.matches){if(!groups.has(m.matchday))groups.set(m.matchday,[]);groups.get(m.matchday).push(m);}
+ const fixtures=[...groups.entries()].filter(([day,ms])=>ms.length===10&&ms.every(m=>Date.parse(m.utcDate)>Date.now()&&["SCHEDULED","TIMED"].includes(m.status))).sort((a,b)=>a[0]-b[0])[0];
+ if(!fixtures)throw new Error("Nessuna giornata completa futura disponibile");
+ matches.replaceChildren();
+ for(const m of fixtures[1].sort((a,b)=>Date.parse(a.utcDate)-Date.parse(b.utcDate))){
+ const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;
+ const select=document.createElement("select");select.dataset.matchId=String(m.id);select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
  for(const [value,name] of [["","Scegli pronostico"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
  label.append(select);matches.append(label);
- }}
- section.hidden=false;go("goldenEntry");
+ }
+ status.textContent="Serie A — giornata "+fixtures[0];button.disabled=false;
+ }catch(e){status.textContent="Errore caricamento partite: "+e.message;matches.replaceChildren();}
+ finally{delete matches.dataset.loading;}
 }
 const goldenForm=el("goldenForm");
 goldenForm.noValidate=true;
