@@ -108,7 +108,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
 <div class="card">
-<h3>Punteggi personali GOLDEN 11 — DEMO</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button><h3>Classifica settimanale generale</h3><p>In preparazione: i punteggi personali non costituiscono una classifica generale.</p><h3>Classifica stagionale</h3><p>Non ancora disponibile: in attesa dei risultati ufficiali.</p></div><div class="card"><h3>Le mie schedine GOLDEN 11 — DEMO</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Archivio locale demo (solo questo dispositivo)</summary><div id="demoHistory"></div></details>
+<h3>Punteggi personali GOLDEN 11 — DEMO</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button><h3>Classifica settimanale generale</h3><label for="rankingDay">Giornata</label> <select id="rankingDay"></select><p id="weeklyRanking" role="status">Accedi per visualizzare la classifica.</p><h3>Classifica stagionale</h3><p id="seasonRanking" role="status">Accedi per visualizzare la classifica.</p></div><div class="card"><h3>Le mie schedine GOLDEN 11 — DEMO</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Archivio locale demo (solo questo dispositivo)</summary><div id="demoHistory"></div></details>
 </div>
 </section>
 
@@ -461,6 +461,40 @@ async function loadGoldenScores(){
  }catch(e){if(request===goldenScoresRequest)status.textContent="Impossibile caricare i punteggi. Riprova.";}
 }
 document.getElementById("refreshGoldenScores").addEventListener("click",loadGoldenScores);
+let rankingRequest=0;
+async function loadRankings(){
+ const request=++rankingRequest, weekly=el("weeklyRanking"), seasonal=el("seasonRanking"), day=el("rankingDay");
+ const previous=day.value;
+ weekly.textContent=seasonal.textContent="Caricamento...";
+ day.replaceChildren();
+ try{
+  if(!supabaseClient)throw Error("Servizio non disponibile");
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(request!==rankingRequest)return;
+  if(authError||!user){weekly.textContent=seasonal.textContent="Accedi per visualizzare la classifica.";return;}
+  const [w,t]=await Promise.all([
+   supabaseClient.from("golden_demo_weekly_ranking").select("season,matchday,username,points,position").order("season",{ascending:false}).order("matchday",{ascending:false}).order("position"),
+   supabaseClient.from("golden_demo_season_ranking").select("season,username,points,played_days,position").order("season",{ascending:false}).order("position")
+  ]);
+  if(request!==rankingRequest)return;
+  if(w.error||t.error)throw Error("Classifiche non disponibili");
+  const rows=w.data||[], totals=t.data||[];
+  const keys=[...new Set(rows.map(r=>r.season+"-"+r.matchday))];
+  for(const key of keys){const [season,matchday]=key.split("-");day.add(new Option(matchday+"ª giornata — stagione "+season,key));}
+  if(keys.includes(previous))day.value=previous;
+  function render(target,items,extra){
+   target.replaceChildren();
+   if(!items.length){target.textContent="Nessun risultato definitivo disponibile.";return;}
+   for(const r of items){const line=document.createElement("span");line.style.display="block";line.textContent=r.position+"° — "+r.username+" — "+r.points+" punti"+extra(r);target.append(line);}
+  }
+  function show(){const season=day.value.split("-")[0]||String(totals[0]?.season||"");render(weekly,rows.filter(r=>r.season+"-"+r.matchday===day.value),()=>"");render(seasonal,totals.filter(r=>String(r.season)===season),r=>" — "+r.played_days+" giornate");}
+  day.onchange=show;show();
+ }catch(e){if(request===rankingRequest)weekly.textContent=seasonal.textContent="Impossibile caricare le classifiche. Riprova.";}
+}
+document.getElementById("refreshGoldenScores").addEventListener("click",loadRankings);
+supabaseClient?.auth.onAuthStateChange(()=>{++rankingRequest;el("rankingDay").replaceChildren();el("weeklyRanking").textContent=el("seasonRanking").textContent="Caricamento...";setTimeout(loadRankings,0);});
+loadRankings();
+
 supabaseClient?.auth.onAuthStateChange(()=>{++goldenScoresRequest;document.getElementById("goldenScores").replaceChildren();setTimeout(loadGoldenScores,0);});
 loadGoldenScores();
 </script></body></html>
