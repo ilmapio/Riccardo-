@@ -103,7 +103,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="goldenEntry" hidden>
 <h2>GOLDEN 11 — DEMO GRATUITA</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — primo marcatore (+1 credito)</label><input id="goldenJolly" placeholder="Nome del giocatore (facoltativo)"><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 2 PUNTI DEMO GRATUITI</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 credito)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 2 PUNTI DEMO GRATUITI</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
@@ -371,11 +371,13 @@ async function openGolden(){
  const fixtures=[...groups.entries()].find(([day,ms])=>Number(day)===14&&ms.length===10&&ms.every(m=>m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away)));
  if(!fixtures)throw new Error("14ª giornata: non risultano disponibili tutte le 10 partite concluse");
  matches.replaceChildren();
+ el("goldenJolly").replaceChildren(new Option("Senza Jolly",""));
  for(const m of fixtures[1].sort((a,b)=>Date.parse(a.utcDate)-Date.parse(b.utcDate))){
  const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;
  const select=document.createElement("select");select.dataset.matchId=String(m.id);select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
  for(const [value,name] of [["","Scegli pronostico"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
  label.append(select);matches.append(label);
+ el("goldenJolly").append(new Option(m.homeTeam.name+" — "+m.awayTeam.name,String(m.id)));
  }
  status.textContent="Serie A — giornata "+fixtures[0]+" conclusa (test DEMO)";button.disabled=false;
  }catch(e){status.textContent="Errore caricamento partite: "+e.message;matches.replaceChildren();}
@@ -402,10 +404,11 @@ function readDemo(){try{const d=JSON.parse(localStorage.getItem(demoKey));if(d&&
 function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo demo: "+d.balance+" punti gratuiti";el("demoRefill").hidden=d.balance>=2;const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" punti demo";h.append(p);}}
 renderDemo();
 el("demoRefill").addEventListener("click",()=>{const d=readDemo();if(d.balance>=2)return;d.balance=2;try{localStorage.setItem(demoKey,JSON.stringify(d));renderDemo();el("goldenStatus").textContent="2 punti demo gratuiti disponibili.";}catch{el("goldenStatus").textContent="Impossibile aggiornare il saldo demo.";}});
-el("goldenJolly").addEventListener("input",()=>{el("goldenCost").textContent="Costo demo: "+(el("goldenJolly").value.trim()?2:1)+" punti";});
+el("goldenJolly").addEventListener("change",()=>{el("goldenCost").textContent="Costo demo: "+(el("goldenJolly").value.trim()?2:1)+" punti";});
 goldenForm.addEventListener("submit",async event=>{
  event.preventDefault();
  const picks=[...el("goldenMatches").querySelectorAll("select")],jolly=el("goldenJolly").value.trim(),cost=jolly?2:1,status=el("goldenStatus");
+ if(jolly&&!picks.some(s=>s.dataset.matchId===jolly)){status.textContent="Jolly non valido.";return;}
  if(picks.length!==10||picks.some(s=>!["1","X","2"].includes(s.value))){status.textContent="Completa tutti i 10 pronostici.";return;}
  const d=readDemo();
  if(d.balance<cost){status.textContent="Punti demo insufficienti.";return;}
