@@ -396,18 +396,23 @@ goldenForm.addEventListener("submit",async event=>{
  if(picks.length!==10||picks.some(s=>!["1","X","2"].includes(s.value))){status.textContent="Completa tutti i 10 pronostici.";return;}
  const d=readDemo();
  if(d.balance<cost){status.textContent="Punti demo insufficienti.";return;}
- const id=crypto.randomUUID();
- const entry={code:"DEMO-"+id,cost,jolly,picks:picks.map(s=>({id:s.dataset.matchId,value:s.value}))};
+ let entry;
  const button=goldenForm.querySelector('button[type="submit"]');
  if(button.disabled)return;
  button.disabled=true;
  try {
- const {data:{session},error:authError}=await supabaseClient.auth.getSession();
+ status.textContent="Verifica accesso in corso...";
+ if(!supabaseClient)throw new Error("Client Supabase non disponibile.");
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
  if(authError)throw authError;
- if(!session)throw new Error("Accedi per salvare la schedina su Supabase.");
- const {error}=await supabaseClient.from("golden_demo_entries").insert({code:id,picks:entry.picks,jolly});
+ if(!user)throw new Error("Accedi per salvare la schedina su Supabase.");
+ const id=crypto.randomUUID();
+ entry={code:"DEMO-"+id,cost,jolly,picks:picks.map(s=>({id:s.dataset.matchId,value:s.value}))};
+ status.textContent="Invio schedina a Supabase...";
+ const {data:saved,error}=await supabaseClient.from("golden_demo_entries").insert({code:id,user_id:user.id,picks:entry.picks,jolly}).select("code,cost").single();
  if(error)throw error;
- }catch(e){status.textContent="Salvataggio non riuscito: "+e.message;return;}finally{button.disabled=false;}
+ if(saved?.code!==id||saved.cost!==cost)throw new Error("Risposta di salvataggio inattesa; verifica il database prima di riprovare.");
+ }catch(e){status.textContent="Salvataggio non riuscito: "+[e.code,e.message,e.details,e.hint].filter(Boolean).join(" — ");return;}finally{button.disabled=false;}
  d.balance-=cost;d.entries.unshift(entry);
  try{localStorage.setItem(demoKey,JSON.stringify(d));}catch{status.textContent="Schedina salvata su Supabase; impossibile aggiornare il saldo locale.";return;}
  renderDemo();goldenForm.reset();el("goldenCost").textContent="Costo demo: 1 punto";status.textContent="Schedina demo salvata su Supabase: "+entry.code+". Nessun credito reale addebitato.";
