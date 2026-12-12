@@ -108,7 +108,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
 <div class="card">
-<h3>Classifica settimanale</h3><p>Non ancora disponibile: in attesa dei risultati ufficiali.</p><h3>Classifica stagionale</h3><p>Non ancora disponibile: in attesa dei risultati ufficiali.</p></div><div class="card"><h3>Le mie schedine GOLDEN 11 — DEMO</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Archivio locale demo (solo questo dispositivo)</summary><div id="demoHistory"></div></details>
+<h3>Punteggi personali GOLDEN 11 — DEMO</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button><h3>Classifica settimanale generale</h3><p>In preparazione: i punteggi personali non costituiscono una classifica generale.</p><h3>Classifica stagionale</h3><p>Non ancora disponibile: in attesa dei risultati ufficiali.</p></div><div class="card"><h3>Le mie schedine GOLDEN 11 — DEMO</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Archivio locale demo (solo questo dispositivo)</summary><div id="demoHistory"></div></details>
 </div>
 </section>
 
@@ -430,4 +430,25 @@ goldenForm.addEventListener("submit",async event=>{
  try{localStorage.setItem(demoKey,JSON.stringify(d));}catch{status.textContent="Schedina salvata su Supabase; impossibile aggiornare il saldo locale.";return;}
  renderDemo();supabaseClient.auth.getSession().then(({data})=>loadRemoteHistory(data.session));goldenForm.reset();el("goldenCost").textContent="Costo demo: 1 punto";status.textContent="Schedina demo salvata su Supabase: "+entry.code+". Nessun credito reale addebitato.";
 });
+
+let goldenScoresRequest=0;
+async function loadGoldenScores(){
+ const request=++goldenScoresRequest;
+ const status=document.getElementById("goldenScoresStatus"), target=document.getElementById("goldenScores");
+ target.replaceChildren(); status.textContent="Caricamento...";
+ try {
+  if(!supabaseClient) throw new Error("Servizio non disponibile");
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(request!==goldenScoresRequest)return;
+  if(authError||!user){status.textContent="Accedi per visualizzare i punteggi.";return;}
+  const {data,error}=await supabaseClient.from("golden_demo_scores").select("code,completed_matches,correct_picks").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);
+  if(request!==goldenScoresRequest)return;
+  if(error)throw error;
+  status.textContent=data.length?"Punteggi aggiornati dai risultati ufficiali.":"Nessuna schedina registrata.";
+  for(const item of data){const p=document.createElement("p");p.textContent=item.code+" — "+item.correct_picks+" corretti / "+item.completed_matches+" conclusi (su 10)"+(item.completed_matches===10?" — definitivo per i 10 pronostici":" — in attesa dei risultati");target.append(p);}
+ }catch(e){if(request===goldenScoresRequest)status.textContent="Impossibile caricare i punteggi. Riprova.";}
+}
+document.getElementById("refreshGoldenScores").addEventListener("click",loadGoldenScores);
+supabaseClient?.auth.onAuthStateChange(()=>{++goldenScoresRequest;document.getElementById("goldenScores").replaceChildren();setTimeout(loadGoldenScores,0);});
+loadGoldenScores();
 </script></body></html>
