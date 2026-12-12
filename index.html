@@ -366,6 +366,20 @@ function openGolden(){
  }}
  section.hidden=false;go("goldenEntry");
 }
-el("goldenForm").addEventListener("submit",event=>{event.preventDefault();el("goldenStatus").textContent="Schedina dimostrativa completa. Nessuna partecipazione registrata e nessun credito scalato.";});
+const goldenForm=el("goldenForm");
+goldenForm.noValidate=true;
+goldenForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ const picks=[...el("goldenMatches").querySelectorAll("select")];
+ const missing=picks.findIndex(s=>!s.value);
+ const jolly=el("goldenJolly").value.trim();
+ const status=el("goldenStatus");
+ const valid=picks.length===10 && missing===-1 && !!jolly;
+ const message=valid?"Schedina dimostrativa verificata: 10 pronostici e Jolly. Nessun credito scalato.":missing!==-1?"Completa il pronostico della partita "+(missing+1)+".":"Completa tutti i pronostici e il Jolly.";
+ status.textContent=message;
+ status.style.cssText="padding:16px;border:1px solid #d4af37;color:#fff;background:#222;border-radius:6px";
+ status.scrollIntoView({block:"center"});
+ alert(message);
+});
 </script></body>
 </html>
