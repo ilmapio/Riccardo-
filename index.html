@@ -310,6 +310,7 @@ async function loadWallet(session) {
   const fields = ["purchased_credits","bonus_credits","won_credits"];
   fields.forEach(id => el(id).textContent = "—");
   if (!session) return;
+  if(!supabaseClient)return;
   const {data,error} = await supabaseClient.from("wallets").select(fields.join(",")).eq("user_id",session.user.id).single();
   if (request !== walletRequest) return;
   if (error) { msg("Portafoglio non disponibile: " + error.message); return; }
@@ -343,6 +344,7 @@ el("loginForm").addEventListener("submit", event => submitAuth(event, async () =
   el("loginForm").reset(); msg("Accesso effettuato.");
 }));
 el("signupForm").addEventListener("submit", event => submitAuth(event, async () => {
+  if(!el("signupName").value.trim())throw Error("Inserisci il nome.");
   const {data,error} = await supabaseClient.auth.signUp({email:el("signupEmail").value.trim(),password:el("signupPassword").value,options:{data:{full_name:el("signupName").value.trim()},emailRedirectTo:location.origin+location.pathname}});
   if(error) throw error;
   el("signupForm").reset(); msg(data.session ? "Registrazione completata." : "Se la registrazione è disponibile per questo indirizzo, riceverai una email di conferma. Controlla anche lo spam.");
@@ -374,7 +376,7 @@ el("logoutButton").addEventListener("click", async () => {
 let communityRequest=0;
 async function loadCommunity(session) {
  const feed=el("communityFeed"); feed.replaceChildren(); const request=++communityRequest;
- if(!session){el("communityStatus").textContent="Accedi per leggere e pubblicare.";return;}
+ if(!session){el("communityBody").value="";el("communityStatus").textContent="Accedi per leggere e pubblicare.";return;}
  const {data,error}=await supabaseClient.from("community_posts").select("body,created_at").order("created_at",{ascending:false}).limit(50);
  if(request!==communityRequest)return;
  if(error){el("communityStatus").textContent=error.message;return;}
