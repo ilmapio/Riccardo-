@@ -226,12 +226,12 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="account">
-<h2>AREA PERSONALE</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('ranking')">LE MIE SCHEDINE</button><button onclick="go('subscriptions')">ABBONAMENTI</button><p class="notice">Gli abbonamenti a pagamento non sono ancora attivi. Nessun addebito verrà effettuato.</p><button id="logoutButton">ESCI</button></div></div>
+<h2>AREA PERSONALE</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><form id="profileForm"><label for="profileName">Nome e cognome</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA PROFILO</button></form><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button></form><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('ranking')">LE MIE SCHEDINE</button><button onclick="go('subscriptions')">ABBONAMENTI</button><p class="notice">Gli abbonamenti a pagamento non sono ancora attivi. Nessun addebito verrà effettuato.</p><button id="logoutButton">ESCI</button></div></div>
 <div class="grid" id="authForms">
 
 <div class="card">
 <h3>ACCEDI</h3>
-<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">ACCEDI</button></form>
+<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">ACCEDI</button></form><button type="button" id="resetPasswordButton">PASSWORD DIMENTICATA?</button>
 </div>
 
 <div class="card">
@@ -291,6 +291,7 @@ function renderSession(session) {
   el("sessionPanel").hidden = !session;
   el("authForms").hidden = !!session;
   el("sessionEmail").textContent = session ? "Accesso effettuato: " + session.user.email : "";
+  el("profileName").value = session?.user?.user_metadata?.full_name || "";
   el("loginForm").hidden = !!session;
   el("signupForm").hidden = !!session;
   document.querySelectorAll("[data-protected]").forEach(node => node.hidden = !session);
@@ -341,6 +342,25 @@ el("signupForm").addEventListener("submit", event => submitAuth(event, async () 
   if(error) throw error;
   el("signupForm").reset(); msg(data.session ? "Registrazione completata." : "Se la registrazione è disponibile per questo indirizzo, riceverai una email di conferma. Controlla anche lo spam.");
 }));
+el("profileForm").addEventListener("submit", event => submitAuth(event, async () => {
+ const name=el("profileName").value.trim();
+ if(!name) throw Error("Inserisci il nome.");
+ const {error}=await supabaseClient.auth.updateUser({data:{full_name:name}});
+ if(error) throw error;
+ msg("Profilo aggiornato.");
+}));
+el("passwordChangeForm").addEventListener("submit", event => submitAuth(event, async () => {
+ const {error}=await supabaseClient.auth.updateUser({password:el("newPassword").value});
+ if(error) throw error;
+ el("passwordChangeForm").reset();msg("Password aggiornata.");
+}));
+el("resetPasswordButton").addEventListener("click", async () => {
+ const email=el("loginEmail").value.trim(),button=el("resetPasswordButton");
+ if(!email || !el("loginEmail").checkValidity()){msg("Inserisci un indirizzo email valido.");return;}
+ button.disabled=true;
+ try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("Se l’indirizzo è registrato, riceverai le istruzioni via email.");}catch(e){msg("Invio non riuscito. Riprova più tardi.");}finally{button.disabled=false;}
+});
+supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session){setTimeout(()=>{go("account");el("newPassword").focus();msg("Inserisci una nuova password.");},0);}});
 el("logoutButton").addEventListener("click", async () => {
   try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Errore: "+error.message); }
 });
