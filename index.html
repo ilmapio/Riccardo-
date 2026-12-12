@@ -451,6 +451,7 @@ async function openGolden(){
  section.hidden=false;go("goldenEntry");
 
  if(matches.dataset.loading==="1")return;
+ matches.replaceChildren();
  matches.dataset.loading="1";status.textContent="Caricamento partite ufficiali...";
  const button=el("goldenForm").querySelector('button[type="submit"]');button.disabled=true;
  try{
@@ -464,6 +465,7 @@ async function openGolden(){
  if(!fixtures)throw new Error("Nessuna giornata futura completa disponibile");
  matches.replaceChildren();
  el("goldenJolly").replaceChildren(new Option("Senza Jolly",""));
+ el("goldenCost").textContent="Costo demo: 1 punto";
  for(const m of fixtures[1].sort((a,b)=>Date.parse(a.utcDate)-Date.parse(b.utcDate))){
  const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;
  const select=document.createElement("select");select.dataset.matchId=String(m.id);select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
@@ -591,5 +593,5 @@ supabaseClient?.auth.onAuthStateChange(()=>{++goldenScoresRequest;document.getEl
 loadGoldenScores();
 let syncRunning=false;
 async function syncGolden(){if(syncRunning||document.hidden||!supabaseClient)return;syncRunning=true;try{const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return;const {error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});if(!error){await Promise.all([loadGoldenScores(),loadRankings()]);}}finally{syncRunning=false;}}
-setInterval(syncGolden,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncGolden();});setTimeout(syncGolden,1000);
+setInterval(()=>syncGolden().catch(()=>{}),300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncGolden().catch(()=>{});});setTimeout(()=>syncGolden().catch(()=>{}),1000);
 </script></body></html>
