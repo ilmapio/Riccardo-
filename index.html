@@ -375,14 +375,22 @@ async function openSuperDemo(){
  if(error)throw error;
  superFixtures=(data?.matches||[]).filter(m=>Number(m.matchday)===14&&m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away));
  if(superFixtures.length!==10||new Set(superFixtures.map(m=>m.id)).size!==10)throw Error("Risultati completi non disponibili.");
- for(const m of superFixtures){const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;const input=document.createElement("input");input.type="text";input.placeholder="Es. 2-1 (oppure lascia vuoto)";input.dataset.matchId=String(m.id);input.maxLength=7;input.style.cssText="display:block;width:100%;margin:8px 0";label.append(input);target.append(label);}
- status.textContent="Compila esattamente tre risultati.";button.disabled=false;
+ for(const m of superFixtures){
+ const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;
+ const select=document.createElement("select");select.dataset.matchId=String(m.id);select.setAttribute("aria-label",label.textContent);
+ select.style.cssText="display:block;width:100%;margin:8px 0;padding:14px;background:#222;color:white;border:1px solid #777;border-radius:5px";
+ select.add(new Option("Seleziona risultato (oppure lascia vuoto)",""));
+ for(let h=0;h<=4;h++)for(let a=0;a<=4;a++)select.add(new Option(h+"-"+a,h+"-"+a));
+ select.add(new Option("ALTRO","ALTRO"));label.append(select);target.append(label);
+ select.addEventListener("change",()=>{const picks=[...target.querySelectorAll("select")].filter(i=>i.value);if(picks.length>3){select.value="";status.textContent="Puoi scegliere al massimo tre partite.";}else{status.textContent="Partite selezionate: "+picks.length+"/3."; }});
+ }
+ status.textContent="Seleziona esattamente tre risultati. ALTRO indica almeno una squadra con 5 o più gol.";button.disabled=false;
  }catch(e){status.textContent="Errore: "+e.message;}
 }
 el("superDemoForm").addEventListener("submit",e=>{
- e.preventDefault();const status=el("superDemoStatus"),picks=[...el("superDemoMatches").querySelectorAll("input")].filter(i=>i.value.trim());
- if(picks.length!==3||picks.some(i=>!/^\d{1,2}\s*-\s*\d{1,2}$/.test(i.value.trim()))){status.textContent="Inserisci tre risultati nel formato 2-1.";return;}
- const correct=picks.filter(i=>{const m=superFixtures.find(m=>String(m.id)===i.dataset.matchId);const [h,a]=i.value.split("-").map(Number);return h===m.score.fullTime.home&&a===m.score.fullTime.away;}).length;
+ e.preventDefault();const status=el("superDemoStatus"),picks=[...el("superDemoMatches").querySelectorAll("select")].filter(i=>i.value);
+ if(picks.length!==3||picks.some(i=>i.value!=="ALTRO"&&!/^[0-4]-[0-4]$/.test(i.value))){status.textContent="Seleziona esattamente tre risultati.";return;}
+ const correct=picks.filter(i=>{const m=superFixtures.find(m=>String(m.id)===i.dataset.matchId);if(!m)return false;const {home,away}=m.score.fullTime;return i.value==="ALTRO"?(home>4||away>4):i.value===home+"-"+away;}).length;
  status.textContent="Risultati esatti: "+correct+"/3. Esercizio gratuito, nessun premio.";
 });
 async function openMagicDemo(){
