@@ -108,8 +108,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
 <div class="card">
-<p>Classifica settimanale e stagionale</p>
-<p>Storico personale demo — Supabase</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Storico locale</summary><div id="demoHistory"></div></details><p>Classifica a punteggio: in attesa di integrazione dei risultati ufficiali.</p>
+<h3>Classifica settimanale</h3><p>Non ancora disponibile: in attesa dei risultati ufficiali.</p><h3>Classifica stagionale</h3><p>Non ancora disponibile: in attesa dei risultati ufficiali.</p></div><div class="card"><h3>Le mie schedine GOLDEN 11 — DEMO</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Archivio locale demo (solo questo dispositivo)</summary><div id="demoHistory"></div></details>
 </div>
 </section>
 
@@ -396,7 +395,7 @@ async function loadRemoteHistory(session){
  if(request!==historyRequest)return;
  if(error)throw error;
  status.textContent=data.length?"Ultime "+data.length+" schedine registrate":"Nessuna schedina registrata.";
- for(const e of data){const p=document.createElement("p");p.textContent="DEMO-"+e.code+" — "+new Date(e.created_at).toLocaleString("it-IT")+" — "+(Array.isArray(e.picks)?e.picks.length:0)+" pronostici — "+e.cost+" punti demo"+(e.jolly?" — Jolly: "+e.jolly:"");target.append(p);}
+ for(const e of data){const p=document.createElement("p");p.textContent="DEMO-"+e.code+" — "+new Date(e.created_at).toLocaleString("it-IT")+" — "+(Array.isArray(e.picks)?e.picks.length:0)+" pronostici — "+e.cost+" punti demo utilizzati"+(e.jolly?" — Jolly: "+e.jolly:"");target.append(p);}
  }catch(e){if(request===historyRequest)status.textContent="Storico non disponibile: "+e.message;}
 }
 function readDemo(){try{const d=JSON.parse(localStorage.getItem(demoKey));if(d&&Number.isInteger(d.balance)&&Array.isArray(d.entries))return d;}catch{}return {balance:10,entries:[]};}
