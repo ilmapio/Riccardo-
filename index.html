@@ -67,8 +67,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <div class="card">
 <h3>🥈 MAGIC SEVEN</h3>
-<p>6 pronostici + Jolly</p>
-<p>Quota: 5 crediti</p>
+<p>6 pronostici + Jolly obbligatorio</p>
+<p>Quota demo: 7 punti virtuali</p>
 <p class="price">1.000</p>
 <p>Jackpot iniziale</p>
 <button onclick="openMagicDemo()">PARTECIPA</button>
@@ -102,8 +102,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <section id="magicDemo" hidden>
 <h2>MAGIC SEVEN — TEST GRATUITO — 14ª giornata</h2>
-<p>Simulazione storica senza crediti, premi o classifica ufficiale. Scegli sei partite e, facoltativamente, il Jolly (partita con più gol). Premi esclusivamente dimostrativi, senza valore economico.</p>
-<form id="magicDemoForm"><div id="magicDemoMatches"></div><label>Jolly <select id="magicDemoJolly"></select></label><p><button type="submit" disabled>VERIFICA RISULTATI</button></p></form><p id="magicDemoStatus" role="status"></p>
+<p>Simulazione storica senza crediti, premi o classifica ufficiale. Scegli sei partite e il Jolly obbligatorio (partita con più gol). Quota dimostrativa: 7 punti virtuali, senza addebiti. Premi esclusivamente dimostrativi, senza valore economico.</p>
+<form id="magicDemoForm"><div id="magicDemoMatches"></div><label>Jolly <select id="magicDemoJolly" required></select></label><p><button type="submit" disabled>VERIFICA RISULTATI</button></p></form><p id="magicDemoStatus" role="status"></p>
 </section>
 <section id="goldenEntry" hidden>
 <h2>GOLDEN ELEVEN — DEMO GRATUITA</h2>
@@ -363,7 +363,7 @@ el("communityPublish").addEventListener("click",async()=>{
 let magicDemoFixtures=[];
 async function openMagicDemo(){
  const section=el("magicDemo"),status=el("magicDemoStatus"),target=el("magicDemoMatches"),form=el("magicDemoForm"),jolly=el("magicDemoJolly");
- section.hidden=false;go("magicDemo");form.querySelector("button").disabled=true;target.replaceChildren();jolly.replaceChildren(new Option("Senza Jolly",""));status.textContent="Caricamento 14ª giornata...";
+ section.hidden=false;go("magicDemo");form.querySelector("button").disabled=true;target.replaceChildren();jolly.replaceChildren(new Option("Scegli Jolly",""));status.textContent="Caricamento 14ª giornata...";
  try{
  const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
  if(error)throw error;
@@ -380,10 +380,11 @@ el("magicDemoForm").addEventListener("submit",e=>{
  const total=m=>m.score.fullTime.home+m.score.fullTime.away;
  const correct=picks.filter(s=>{const m=magicDemoFixtures.find(m=>String(m.id)===s.dataset.matchId);const {home,away}=m.score.fullTime;return s.value===(home>away?"1":home<away?"2":"X");}).length;
  const j=magicDemoFixtures.find(m=>String(m.id)===el("magicDemoJolly").value);
- const bonus=Number(!!j && total(j)===Math.max(...magicDemoFixtures.map(total)));
+ if(!j){status.textContent="Seleziona il Jolly obbligatorio.";return;}
+ const bonus=Number(total(j)===Math.max(...magicDemoFixtures.map(total)));
  const score=correct+bonus;
- const prize=j?(score===7?"1.000 punti virtuali":score===6?"100 punti virtuali + ebook (simulato)":"nessuno"):(correct===6?"250 punti virtuali":"nessuno");
- status.textContent="Risultato test: "+score+"/"+(j?7:6)+"; premio dimostrativo: "+prize+". Nessun accredito o premio reale.";
+ const prize=score===7?"1.000 punti virtuali":score===6?"100 punti virtuali + ebook (simulato)":"nessuno";
+ status.textContent="Risultato test: "+score+"/7"+"; premio dimostrativo: "+prize+". Nessun accredito o premio reale.";
 });
 async function openGolden(){
  const section=el("goldenEntry"), matches=el("goldenMatches"), status=el("goldenStatus");
