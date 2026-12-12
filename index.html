@@ -368,8 +368,8 @@ async function openGolden(){
  if(!Array.isArray(data?.matches))throw new Error("Calendario non disponibile");
  const groups=new Map();
  for(const m of data.matches){if(!groups.has(m.matchday))groups.set(m.matchday,[]);groups.get(m.matchday).push(m);}
- const fixtures=[...groups.entries()].filter(([day,ms])=>ms.length===10&&ms.every(m=>Date.parse(m.utcDate)>Date.now()&&["SCHEDULED","TIMED"].includes(m.status))).sort((a,b)=>a[0]-b[0])[0];
- if(!fixtures)throw new Error("Nessuna giornata completa futura disponibile");
+ const fixtures=[...groups.entries()].find(([day,ms])=>Number(day)===14&&ms.length===10&&ms.every(m=>m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away)));
+ if(!fixtures)throw new Error("14ª giornata: non risultano disponibili tutte le 10 partite concluse");
  matches.replaceChildren();
  for(const m of fixtures[1].sort((a,b)=>Date.parse(a.utcDate)-Date.parse(b.utcDate))){
  const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;
@@ -377,7 +377,7 @@ async function openGolden(){
  for(const [value,name] of [["","Scegli pronostico"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
  label.append(select);matches.append(label);
  }
- status.textContent="Serie A — giornata "+fixtures[0];button.disabled=false;
+ status.textContent="Serie A — giornata "+fixtures[0]+" conclusa (test DEMO)";button.disabled=false;
  }catch(e){status.textContent="Errore caricamento partite: "+e.message;matches.replaceChildren();}
  finally{delete matches.dataset.loading;}
 }
