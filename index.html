@@ -58,7 +58,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <h2>LA TUA PASSIONE. LA TUA COMPETENZA. LA TUA SFIDA.</h2>
 <p>Analisi, informazione e comunicazione nel mondo dello sport.</p><p class="notice">Prova gratuitamente le simulazioni e la community. Nessun pagamento richiesto.</p>
 <button onclick="go('account')">ACCEDI O REGISTRATI GRATIS</button>
-<button onclick="go('games')">SCOPRI LE SFIDE</button>
+<button onclick="go('games')">SCOPRI LE SFIDE</button><button type="button" id="shareSite">CONDIVIDI IL SITO</button><p id="shareStatus" role="status"></p>
 </section>
 
 <section id="games">
@@ -273,6 +273,7 @@ function go(id){
   if(target?.hasAttribute("data-protected") && target.hidden){document.getElementById("account").scrollIntoView({behavior:"smooth"});return;}
   target?.scrollIntoView({behavior:"smooth"});
 }
+document.getElementById("shareSite").addEventListener("click",async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",text:"Scopri le simulazioni gratuite e la community sportiva.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById("shareStatus").textContent="Link copiato.";}else{document.getElementById("shareStatus").textContent=url;}}catch(e){if(e.name!=="AbortError")document.getElementById("shareStatus").textContent=url;}});
 function pending(){
 alert("Funzione non ancora attiva.");
 }
