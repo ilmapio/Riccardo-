@@ -108,7 +108,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="goldenEntry" hidden>
 <h2>GOLDEN 11 — DEMO GRATUITA</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 credito)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 2 PUNTI DEMO GRATUITI</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 credito)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
@@ -122,36 +122,37 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="grid">
 
 <div class="card">
-<h3>BASE MENSILE</h3>
-<p class="price">€10</p>
-<p>Promozione fino al 31/12/2026</p>
-<p>Prezzo ordinario €30/mese</p>
-<button onclick="pending()">ABBONATI</button>
+<h3>ISCRIZIONE GRATUITA</h3>
+<p class="price">€0</p>
+<p>Iscrizione gratuita</p>
+</div>
+<div class="card"><h3>SETTIMANALE</h3><p class="price">€10</p><p>10 crediti</p><button onclick="pending()">NON ANCORA ATTIVO</button></div>
+<div class="card"><h3>MENSILE</h3><p class="price">€29,99</p><button onclick="pending()">NON ANCORA ATTIVO</button>
 </div>
 
 <div class="card">
 <h3>TRIMESTRALE</h3>
-<p class="price">€69,99</p>
+<p class="price">€59,99</p>
 <button onclick="pending()">ABBONATI</button>
 </div>
 
 <div class="card">
 <h3>SEMESTRALE</h3>
-<p class="price">€99,99</p>
+<p class="price">€79,99</p>
 <button onclick="pending()">ABBONATI</button>
 </div>
 
 <div class="card">
 <h3>ANNUALE</h3>
-<p class="price">€149,99</p>
-<p>3 giorni di vacanza per 2 persone</p>
+<p class="price">€249</p>
+<p>Crediti inclusi, senza vacanza</p>
 <button onclick="pending()">ABBONATI</button>
 </div>
 
 <div class="card">
 <h3>PREMIUM</h3>
-<p class="price">€249,99</p>
-<p>250 crediti bonus</p>
+<p class="price">€499</p>
+<p>3 giorni di vacanza per 2 persone</p>
 <p>1 ora mensile di chat privata</p>
 <button onclick="pending()">ABBONATI</button>
 </div>
@@ -430,9 +431,9 @@ async function loadRemoteHistory(session){
  }catch(e){if(request===historyRequest)status.textContent="Storico non disponibile: "+e.message;}
 }
 function readDemo(){try{const d=JSON.parse(localStorage.getItem(demoKey));if(d&&Number.isInteger(d.balance)&&Array.isArray(d.entries))return d;}catch{}return {balance:10,entries:[]};}
-function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo demo: "+d.balance+" punti gratuiti";el("demoRefill").hidden=d.balance>=2;const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" punti demo";h.append(p);}}
+function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo demo: "+d.balance+" punti gratuiti";el("demoRefill").hidden=d.balance>=10;const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" punti demo";h.append(p);}}
 renderDemo();
-el("demoRefill").addEventListener("click",()=>{const d=readDemo();if(d.balance>=2)return;d.balance=2;try{localStorage.setItem(demoKey,JSON.stringify(d));renderDemo();el("goldenStatus").textContent="2 punti demo gratuiti disponibili.";}catch{el("goldenStatus").textContent="Impossibile aggiornare il saldo demo.";}});
+el("demoRefill").addEventListener("click",()=>{const d=readDemo();if(d.balance>=10)return;d.balance=10;try{localStorage.setItem(demoKey,JSON.stringify(d));renderDemo();el("goldenStatus").textContent="10 punti demo gratuiti disponibili.";}catch{el("goldenStatus").textContent="Impossibile aggiornare il saldo demo.";}});
 el("goldenJolly").addEventListener("change",()=>{el("goldenCost").textContent="Costo demo: "+(el("goldenJolly").value.trim()?2:1)+" punti";});
 goldenForm.addEventListener("submit",async event=>{
  event.preventDefault();
