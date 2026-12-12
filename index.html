@@ -101,8 +101,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="goldenEntry" hidden>
-<h2>GOLDEN 11 — SCHEDINA DIMOSTRATIVA</h2>
-<p>Prova di compilazione: nessun credito verrà scalato. Le squadre e gli abbinamenti sono esempi, non il calendario ufficiale.</p>
+<h2>GOLDEN 11 — 15ª GIORNATA SERIE A</h2>
+<p>Calendario ufficiale: 11–14 dicembre 2026. Solo prova di compilazione: nessun credito verrà scalato. Turno già iniziato. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
 <form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly — primo marcatore</label><input id="goldenJolly" required placeholder="Nome del giocatore"><button type="submit">VERIFICA SCHEDINA</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
@@ -358,9 +358,9 @@ el("communityPublish").addEventListener("click",async()=>{
 function openGolden(){
  const section=el("goldenEntry"), matches=el("goldenMatches");
  if(!matches.children.length){
- const fixtures=[["Inter","Torino"],["Milan","Roma"],["Juventus","Napoli"],["Lazio","Fiorentina"],["Atalanta","Bologna"],["Genoa","Udinese"],["Como","Parma"],["Cagliari","Lecce"],["Squadra A","Squadra B"],["Squadra C","Squadra D"]];
+ const fixtures=[["Udinese","Frosinone"],["Cagliari","Venezia"],["Lecce","Sassuolo"],["Como","Bologna"],["Lazio","Roma"],["Inter","Torino"],["Parma","Fiorentina"],["Napoli","Milan"],["Atalanta","Genoa"],["Juventus","Monza"]];
  for(const [home,away] of fixtures){
- const label=document.createElement("label");label.textContent=home+" — "+away+" (esempio)";
+ const label=document.createElement("label");label.textContent=home+" — "+away;
  const select=document.createElement("select");select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
  for(const [value,name] of [["","Scegli pronostico"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
  label.append(select);matches.append(label);
