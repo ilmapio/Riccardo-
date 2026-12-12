@@ -103,7 +103,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="goldenEntry" hidden>
 <h2>GOLDEN 11 — DEMO GRATUITA</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — primo marcatore (+1 credito)</label><input id="goldenJolly" placeholder="Nome del giocatore (facoltativo)"><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — primo marcatore (+1 credito)</label><input id="goldenJolly" placeholder="Nome del giocatore (facoltativo)"><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 1 PUNTO DEMO GRATUITO</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICA GENERALE</h2>
@@ -386,8 +386,9 @@ const goldenForm=el("goldenForm");
 goldenForm.noValidate=true;
 const demoKey="seven-eleven-free-demo-v1";
 function readDemo(){try{const d=JSON.parse(localStorage.getItem(demoKey));if(d&&Number.isInteger(d.balance)&&Array.isArray(d.entries))return d;}catch{}return {balance:10,entries:[]};}
-function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo demo: "+d.balance+" punti gratuiti";const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" punti demo";h.append(p);}}
+function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo demo: "+d.balance+" punti gratuiti";el("demoRefill").hidden=d.balance!==0;const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" punti demo";h.append(p);}}
 renderDemo();
+el("demoRefill").addEventListener("click",()=>{const d=readDemo();if(d.balance!==0)return;d.balance=1;try{localStorage.setItem(demoKey,JSON.stringify(d));renderDemo();el("goldenStatus").textContent="1 punto demo gratuito disponibile.";}catch{el("goldenStatus").textContent="Impossibile aggiornare il saldo demo.";}});
 el("goldenJolly").addEventListener("input",()=>{el("goldenCost").textContent="Costo demo: "+(el("goldenJolly").value.trim()?2:1)+" punti";});
 goldenForm.addEventListener("submit",event=>{
  event.preventDefault();
