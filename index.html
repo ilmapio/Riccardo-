@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEVEN ELEVEN</title>
+<title>SEVEN ELEVEN — Sport Analysis &amp; Consulting</title>
+<meta name="description" content="Analisi calcistica, community sportiva e simulazioni gratuite di pronostici Serie A.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
@@ -88,14 +89,14 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <h3>HEAD TO HEAD</h3>
 <p>Sfida individuale 1 contro 1</p>
 <p>15 crediti a partecipante</p>
-<button onclick="pending()">SFIDA</button>
+<button type="button" disabled>IN PREPARAZIONE</button>
 </div>
 
 <div class="card">
 <h3>TEAM CHALLENGE</h3>
 <p>Sfida a squadre 2 contro 2</p>
 <p>15 crediti a partecipante</p>
-<button onclick="pending()">CREA SQUADRA</button>
+<button type="button" disabled>IN PREPARAZIONE</button>
 </div>
 
 </div>
@@ -114,7 +115,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="goldenEntry" hidden>
 <h2>GOLDEN ELEVEN — DEMO GRATUITA</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 credito)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 punto demo)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit">SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICHE GOLDEN 11</h2><p>Solo le schedine GOLDEN 11 partecipano alle classifiche settimanale e stagionale. MAGIC SEVEN e SUPER 3 sono esclusi.</p>
@@ -132,8 +133,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p class="price">€0</p>
 <p>Iscrizione gratuita</p>
 </div>
-<div class="card"><h3>SETTIMANALE</h3><p class="price">€10</p><p>10 crediti</p><button onclick="pending()">NON ANCORA ATTIVO</button></div>
-<div class="card"><h3>MENSILE</h3><p class="price">€29,99</p><button onclick="pending()">NON ANCORA ATTIVO</button>
+<div class="card"><h3>SETTIMANALE</h3><p class="price">€10</p><p>10 crediti</p><button type="button" disabled>NON ANCORA ATTIVO</button></div>
+<div class="card"><h3>MENSILE</h3><p class="price">€29,99</p><button type="button" disabled>NON ANCORA ATTIVO</button>
 </div>
 
 <div class="card">
@@ -247,7 +248,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <h2>PORTA UN AMICO</h2>
 <div class="card">
 <p>Ricevi 10 crediti bonus secondo il regolamento.</p>
-<button onclick="pending()">INVITA UN AMICO</button>
+<button type="button" disabled>IN PREPARAZIONE</button>
 </div>
 </section>
 
