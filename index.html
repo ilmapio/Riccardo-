@@ -109,7 +109,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <h2>CLASSIFICA GENERALE</h2>
 <div class="card">
 <p>Classifica settimanale e stagionale</p>
-<p>Storico personale demo (salvato su questo dispositivo).</p><div id="demoHistory"></div>
+<p>Storico personale demo — Supabase</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Storico locale</summary><div id="demoHistory"></div></details><p>Classifica a punteggio: in attesa di integrazione dei risultati ufficiali.</p>
 </div>
 </section>
 
@@ -301,7 +301,7 @@ async function loadWallet(session) {
 renderSession(null);
 supabaseClient?.auth.onAuthStateChange((_event, session) => {
   renderSession(session);
-  setTimeout(() => { loadWallet(session); loadCommunity(session); }, 0);
+  setTimeout(() => { loadWallet(session); loadCommunity(session); loadRemoteHistory(session); }, 0);
 });
 if(supabaseClient){
   supabaseClient.auth.getUser().then(({data,error})=>{
@@ -385,6 +385,20 @@ async function openGolden(){
 const goldenForm=el("goldenForm");
 goldenForm.noValidate=true;
 const demoKey="seven-eleven-free-demo-v1";
+let historyRequest=0;
+async function loadRemoteHistory(session){
+ const request=++historyRequest, target=el("remoteHistory"), status=el("remoteHistoryStatus");
+ target.replaceChildren();
+ if(!session){status.textContent="Accedi per visualizzare le schedine.";return;}
+ status.textContent="Caricamento...";
+ try{
+ const {data,error}=await supabaseClient.from("golden_demo_entries").select("code,picks,jolly,cost,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(100);
+ if(request!==historyRequest)return;
+ if(error)throw error;
+ status.textContent=data.length?"Ultime "+data.length+" schedine registrate":"Nessuna schedina registrata.";
+ for(const e of data){const p=document.createElement("p");p.textContent="DEMO-"+e.code+" — "+new Date(e.created_at).toLocaleString("it-IT")+" — "+(Array.isArray(e.picks)?e.picks.length:0)+" pronostici — "+e.cost+" punti demo"+(e.jolly?" — Jolly: "+e.jolly:"");target.append(p);}
+ }catch(e){if(request===historyRequest)status.textContent="Storico non disponibile: "+e.message;}
+}
 function readDemo(){try{const d=JSON.parse(localStorage.getItem(demoKey));if(d&&Number.isInteger(d.balance)&&Array.isArray(d.entries))return d;}catch{}return {balance:10,entries:[]};}
 function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo demo: "+d.balance+" punti gratuiti";el("demoRefill").hidden=d.balance!==0;const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" punti demo";h.append(p);}}
 renderDemo();
@@ -415,6 +429,6 @@ goldenForm.addEventListener("submit",async event=>{
  }catch(e){status.textContent="Salvataggio non riuscito: "+[e.code,e.message,e.details,e.hint].filter(Boolean).join(" — ");return;}finally{button.disabled=false;}
  d.balance-=cost;d.entries.unshift(entry);
  try{localStorage.setItem(demoKey,JSON.stringify(d));}catch{status.textContent="Schedina salvata su Supabase; impossibile aggiornare il saldo locale.";return;}
- renderDemo();goldenForm.reset();el("goldenCost").textContent="Costo demo: 1 punto";status.textContent="Schedina demo salvata su Supabase: "+entry.code+". Nessun credito reale addebitato.";
+ renderDemo();supabaseClient.auth.getSession().then(({data})=>loadRemoteHistory(data.session));goldenForm.reset();el("goldenCost").textContent="Costo demo: 1 punto";status.textContent="Schedina demo salvata su Supabase: "+entry.code+". Nessun credito reale addebitato.";
 });
 </script></body></html>
