@@ -390,15 +390,26 @@ function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo de
 renderDemo();
 el("demoRefill").addEventListener("click",()=>{const d=readDemo();if(d.balance!==0)return;d.balance=1;try{localStorage.setItem(demoKey,JSON.stringify(d));renderDemo();el("goldenStatus").textContent="1 punto demo gratuito disponibile.";}catch{el("goldenStatus").textContent="Impossibile aggiornare il saldo demo.";}});
 el("goldenJolly").addEventListener("input",()=>{el("goldenCost").textContent="Costo demo: "+(el("goldenJolly").value.trim()?2:1)+" punti";});
-goldenForm.addEventListener("submit",event=>{
+goldenForm.addEventListener("submit",async event=>{
  event.preventDefault();
  const picks=[...el("goldenMatches").querySelectorAll("select")],jolly=el("goldenJolly").value.trim(),cost=jolly?2:1,status=el("goldenStatus");
  if(picks.length!==10||picks.some(s=>!["1","X","2"].includes(s.value))){status.textContent="Completa tutti i 10 pronostici.";return;}
  const d=readDemo();
  if(d.balance<cost){status.textContent="Punti demo insufficienti.";return;}
- const entry={code:"DEMO-"+crypto.randomUUID(),cost,jolly,picks:picks.map(s=>({id:s.dataset.matchId,value:s.value}))};
+ const id=crypto.randomUUID();
+ const entry={code:"DEMO-"+id,cost,jolly,picks:picks.map(s=>({id:s.dataset.matchId,value:s.value}))};
+ const button=goldenForm.querySelector('button[type="submit"]');
+ if(button.disabled)return;
+ button.disabled=true;
+ try {
+ const {data:{session},error:authError}=await supabaseClient.auth.getSession();
+ if(authError)throw authError;
+ if(!session)throw new Error("Accedi per salvare la schedina su Supabase.");
+ const {error}=await supabaseClient.from("golden_demo_entries").insert({code:id,picks:entry.picks,jolly});
+ if(error)throw error;
+ }catch(e){status.textContent="Salvataggio non riuscito: "+e.message;return;}finally{button.disabled=false;}
  d.balance-=cost;d.entries.unshift(entry);
- try{localStorage.setItem(demoKey,JSON.stringify(d));}catch{status.textContent="Impossibile salvare la demo su questo dispositivo.";return;}
- renderDemo();goldenForm.reset();el("goldenCost").textContent="Costo demo: 1 punto";status.textContent="Schedina demo salvata: "+entry.code+". Nessun credito reale addebitato.";
+ try{localStorage.setItem(demoKey,JSON.stringify(d));}catch{status.textContent="Schedina salvata su Supabase; impossibile aggiornare il saldo locale.";return;}
+ renderDemo();goldenForm.reset();el("goldenCost").textContent="Costo demo: 1 punto";status.textContent="Schedina demo salvata su Supabase: "+entry.code+". Nessun credito reale addebitato.";
 });
 </script></body></html>
