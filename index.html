@@ -47,6 +47,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <nav>
 <a href="#home">Home</a>
 <a href="#donations">Donazioni</a>
+<a href="#youthAssessment">Valutazione giovani</a>
 <a href="#games">Pronostici</a>
 <a href="#ranking">Classifica GOLDEN 11</a>
 <a href="#subscriptions">Abbonamenti</a>
@@ -65,6 +66,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="donations" style="padding:18px 20px"><div class="card" style="padding:16px"><h3 style="margin:0">❤️ DONAZIONI</h3><p>La nostra passione è il calcio. La nostra missione è aiutare gli altri.</p><p class="notice">Totale donazioni confermate</p><p class="price" id="donationTotal" aria-live="polite" style="margin:8px 0">—</p><p class="notice" id="donationStatus" role="status">Caricamento…</p><p>Donazione minima: 0,50 €</p></div></section>
+<section id="youthAssessment"><div class="card"><h2>VUOI UNA VALUTAZIONE SU TUO FIGLIO?</h2><p>Un servizio di analisi calcistica dedicato ai giovani calciatori e alle loro famiglie.</p><p>La valutazione prevede una scheda tecnica e un video di massimo 15 minuti.</p><form id="assessmentInterest"><label for="assessmentAge">Età del calciatore</label><input id="assessmentAge" type="number" min="5" max="21" required><label for="assessmentRole">Ruolo</label><input id="assessmentRole" maxlength="80" required><label><input type="checkbox" id="assessmentConsent" required style="width:auto"> Sono maggiorenne e, se il calciatore è minorenne, sono il suo genitore o tutore autorizzato.</label><p class="notice">Non inviare nomi, documenti o video di minori via email. Le modalità di invio riservato del video saranno comunicate prima della valutazione.</p><button type="submit">RICHIEDI INFORMAZIONI</button><p id="assessmentStatus" role="status"></p></form></div></section>
 <section id="games">
 <h2>LE SFIDE SEVEN ELEVEN</h2>
 <div class="grid">
@@ -633,5 +635,14 @@ async function refreshDonationCounter(){
 }
 refreshDonationCounter();
 setInterval(refreshDonationCounter,60000);
+</script>
+<script>
+document.getElementById("assessmentInterest").addEventListener("submit",event=>{
+ event.preventDefault();
+ const age=document.getElementById("assessmentAge").value,role=document.getElementById("assessmentRole").value;
+ const body="Buongiorno, desidero informazioni sul servizio di valutazione calcistica.\nEtà: "+age+"\nRuolo: "+role+"\nVorrei conoscere le modalità di invio riservato del video (max 15 minuti).";
+ location.href="mailto:info7eveneleven@gmail.com?subject="+encodeURIComponent("Richiesta informazioni valutazione calcistica")+"&body="+encodeURIComponent(body);
+ document.getElementById("assessmentStatus").textContent="Completa l’invio nel tuo programma di posta.";
+});
 </script>
 </body></html>
