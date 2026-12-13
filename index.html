@@ -257,8 +257,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section>
 <h2>PORTA UN AMICO</h2>
 <div class="card">
-<p>Invita un amico a registrarsi. Il bonus previsto è di 10 crediti non prelevabili, soggetto a verifica. L’accredito non è ancora attivo.</p>
-<button type="button" onclick="document.getElementById('shareSite').click()">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p>
+<p>Invita un amico con il tuo link personale. Riceverai 10 crediti bonus non prelevabili dopo la conferma del suo primo abbonamento.</p>
+<button type="button" id="personalInvite">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p>
 </div>
 </section>
 
@@ -327,6 +327,17 @@ async function loadWallet(session) {
   if (error) { msg("Portafoglio non disponibile: " + error.message); return; }
   fields.forEach(id => el(id).textContent = String(data[id]));
 }
+el("personalInvite").addEventListener("click", async () => {
+ const status=el("inviteStatus");
+ try {
+ const {data,error}=await supabaseClient.auth.getUser();
+ if(error||!data.user){status.textContent="Accedi per ottenere il tuo link personale.";return;}
+ const url=new URL(location.origin+location.pathname);url.searchParams.set("ref",data.user.id);url.hash="account";
+ if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",url:url.href});status.textContent="Link personale condiviso.";}
+ else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);status.textContent="Link copiato: "+url.href;}
+ else{status.textContent=url.href;}
+ }catch(e){if(e.name!=="AbortError")status.textContent="Impossibile condividere il link.";}
+});
 renderSession(null);
 supabaseClient?.auth.onAuthStateChange((_event, session) => {
   renderSession(session);
@@ -356,7 +367,7 @@ el("loginForm").addEventListener("submit", event => submitAuth(event, async () =
 }));
 el("signupForm").addEventListener("submit", event => submitAuth(event, async () => {
   if(!el("signupName").value.trim())throw Error("Inserisci il nome.");
-  const {data,error} = await supabaseClient.auth.signUp({email:el("signupEmail").value.trim(),password:el("signupPassword").value,options:{data:{full_name:el("signupName").value.trim()},emailRedirectTo:location.origin+location.pathname}});
+  const {data,error} = await supabaseClient.auth.signUp({email:el("signupEmail").value.trim(),password:el("signupPassword").value,options:{data:{full_name:el("signupName").value.trim(),referrer:new URLSearchParams(location.search).get('ref')||''},emailRedirectTo:location.origin+location.pathname}});
   if(error) throw error;
   el("signupForm").reset(); msg(data.session ? "Registrazione completata." : "Se la registrazione è disponibile per questo indirizzo, riceverai una email di conferma. Controlla anche lo spam.");
 }));
