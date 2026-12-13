@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SEVEN ELEVEN — Sport Analysis &amp; Consulting</title>
-<meta name="description" content="Analisi calcistica, community sportiva e simulazioni gratuite di pronostici Serie A.">
+<meta name="description" content="Analisi calcistica, community sportiva e simulazioni gratuite di pronostici Premier League.">
 <meta property="og:title" content="SEVEN ELEVEN — Sport Analysis &amp; Consulting">
 <meta property="og:description" content="Analisi calcistica, community e simulazioni gratuite.">
 <meta property="og:type" content="website">
@@ -73,7 +73,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <div class="card">
 <h3>🏆 GOLDEN ELEVEN</h3>
-<p>10 pronostici Serie A — Jolly facoltativo</p>
+<p>10 pronostici Premier League — Jolly facoltativo</p>
 <p>Demo gratuita: 1 punto senza Jolly / 2 punti con Jolly</p>
 <p class="price">2.500</p>
 <p>Jackpot dimostrativo (senza valore economico)</p>
@@ -127,7 +127,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 <section id="goldenEntry" hidden>
 <h2>GOLDEN ELEVEN — DEMO GRATUITA</h2>
-<p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.legaseriea.it/serie-a/calendario-risultati">Fonte: Lega Serie A</a>.</p>
+<p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.premierleague.com/fixtures">Fonte: Premier League</a>.</p>
 <form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 punto demo)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit" disabled>SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
@@ -257,7 +257,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
-<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><button onclick="go('community')">COMMUNITY</button><button onclick="go('ranking')">CLASSIFICHE</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
+<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><button onclick="go('community')">COMMUNITY</button><button onclick="go('ranking')">CLASSIFICHE</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/twoxtspddewcqyshvosg/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
 <section>
 <h2>PORTA UN AMICO</h2>
 <div class="card">
@@ -289,8 +289,8 @@ alert("Funzione non ancora attiva.");
 <script>
 if (!window.supabase) { document.getElementById("authMessage").textContent = "Servizio di autenticazione non caricato. Ricarica la pagina."; }
 const supabaseClient = window.supabase?.createClient(
-"https://yprzyibumflsqzailalm.supabase.co",
-"sb_publishable_UdvqA7-kCYORIRi_YkmvqA_QxD6cWmb"
+"https://twoxtspddewcqyshvosg.supabase.co",
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR3b3h0c3BkZGV3Y3F5c2h2b3NnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzc5ODAsImV4cCI6MjExMjc1Mzk4MH0.OhnFAicnM7pU1DZITM4eZoKqYlqlrjHaJlXgIolyKB0"
 );
 async function verificaConnessione() {
   try {
@@ -427,7 +427,7 @@ async function openSuperDemo(){
  const section=el("superDemo"), target=el("superDemoMatches"), status=el("superDemoStatus"), button=el("superDemoForm").querySelector("button");
  section.hidden=false;go("superDemo");target.replaceChildren();button.disabled=true;status.textContent="Caricamento...";
  try{
- const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
+ const {data,error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});
  if(error)throw error;
  superFixtures=(data?.matches||[]).filter(m=>Number(m.matchday)===14&&m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away));
  if(superFixtures.length!==10||new Set(superFixtures.map(m=>m.id)).size!==10)throw Error("Risultati completi non disponibili.");
@@ -453,7 +453,7 @@ async function openMagicDemo(){
  const section=el("magicDemo"),status=el("magicDemoStatus"),target=el("magicDemoMatches"),form=el("magicDemoForm"),jolly=el("magicDemoJolly");
  section.hidden=false;go("magicDemo");form.querySelector("button").disabled=true;target.replaceChildren();jolly.replaceChildren(new Option("Scegli Jolly",""));status.textContent="Caricamento 14ª giornata...";
  try{
- const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
+ const {data,error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});
  if(error)throw error;
  const ms=(data?.matches||[]).filter(m=>Number(m.matchday)===14&&m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away));
  if(ms.length!==10||new Set(ms.map(m=>m.id)).size!==10)throw Error("La fonte non restituisce tutte le dieci partite concluse della 14ª giornata.");
@@ -484,7 +484,7 @@ async function openGolden(){
  const button=el("goldenForm").querySelector('button[type="submit"]');button.disabled=true;
  try{
  if(!supabaseClient)throw new Error("Servizio non disponibile");
- const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});
+ const {data,error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});
  if(error)throw error;
  if(!Array.isArray(data?.matches))throw new Error("Calendario non disponibile");
  const groups=new Map();
@@ -501,13 +501,13 @@ async function openGolden(){
  label.append(select);matches.append(label);
  el("goldenJolly").append(new Option(m.homeTeam.name+" — "+m.awayTeam.name,String(m.id)));
  }
- status.textContent="Serie A — giornata "+fixtures[0]+" — prossima giornata (DEMO)";button.disabled=false;
+ status.textContent="Premier League — giornata "+fixtures[0]+" — prossima giornata (DEMO)";button.disabled=false;
  }catch(e){status.textContent="Errore caricamento partite: "+e.message;matches.replaceChildren();}
  finally{delete matches.dataset.loading;}
 }
 const goldenForm=el("goldenForm");
 goldenForm.noValidate=true;
-const demoKey="seven-eleven-free-demo-v1";
+const demoKey="seven-eleven-uk-free-demo-v1";
 let historyRequest=0;
 async function loadRemoteHistory(session){
  const request=++historyRequest, target=el("remoteHistory"), status=el("remoteHistoryStatus");
@@ -558,7 +558,7 @@ goldenForm.addEventListener("submit",async event=>{
 });
 
 async function goldenMatchLabels(){
- try{const {data,error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});if(error||!Array.isArray(data?.matches))return new Map();return new Map(data.matches.map(m=>[String(m.id),m.homeTeam.name+" — "+m.awayTeam.name]));}catch{return new Map();}
+ try{const {data,error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});if(error||!Array.isArray(data?.matches))return new Map();return new Map(data.matches.map(m=>[String(m.id),m.homeTeam.name+" — "+m.awayTeam.name]));}catch{return new Map();}
 }
 let goldenScoresRequest=0;
 async function loadGoldenScores(){
@@ -620,7 +620,7 @@ loadRankings();
 supabaseClient?.auth.onAuthStateChange(()=>{++goldenScoresRequest;document.getElementById("goldenScores").replaceChildren();setTimeout(loadGoldenScores,0);});
 loadGoldenScores();
 let syncRunning=false;
-async function syncGolden(){if(syncRunning||document.hidden||!supabaseClient)return;syncRunning=true;try{const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return;const {error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});if(!error){await Promise.all([loadGoldenScores(),loadRankings()]);}}finally{syncRunning=false;}}
+async function syncGolden(){if(syncRunning||document.hidden||!supabaseClient)return;syncRunning=true;try{const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return;const {error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});if(!error){await Promise.all([loadGoldenScores(),loadRankings()]);}}finally{syncRunning=false;}}
 setInterval(()=>syncGolden().catch(()=>{}),300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncGolden().catch(()=>{});});setTimeout(()=>syncGolden().catch(()=>{}),1000);
 </script><script>
 async function refreshDonationCounter(){
