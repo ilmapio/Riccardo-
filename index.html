@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,89 +46,89 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <nav>
 <a href="#home">Home</a>
-<a href="#donations">Donazioni</a>
-<a href="#youthAssessment">Valutazione giovani</a>
-<a href="#games">Pronostici</a>
-<a href="#ranking">Classifica GOLDEN 11</a>
-<a href="#subscriptions">Abbonamenti</a>
-<a href="#wallet" data-protected-link hidden>Crediti</a>
+<a href="#donations">Donations</a>
+<a href="#youthAssessment">Youth assessment</a>
+<a href="#games">Predictions</a>
+<a href="#ranking">GOLDEN 11 ranking</a>
+<a href="#subscriptions">Subscriptions</a>
+<a href="#wallet" data-protected-link hidden>Credits</a>
 <a href="#community" data-protected-link hidden>Community</a>
-<a href="#chat" data-protected-link hidden>Chat privata</a>
-<a href="#account">Area personale</a>
-<a href="#admin" id="adminLink" hidden>Amministratore</a>
+<a href="#chat" data-protected-link hidden>Private chat</a>
+<a href="#account">My account</a>
+<a href="#admin" id="adminLink" hidden>Administrator</a>
 </nav>
 
 <section class="hero" id="home">
-<h2>LA TUA PASSIONE. LA TUA COMPETENZA. LA TUA SFIDA.</h2>
-<p>Analisi, informazione e comunicazione nel mondo dello sport.</p><p class="notice">Prova gratuitamente le simulazioni e la community. Nessun pagamento richiesto.</p>
-<button onclick="go('account')">ACCEDI O REGISTRATI GRATIS</button>
-<button onclick="go('games')">SCOPRI LE SFIDE</button><button type="button" id="shareSite">CONDIVIDI IL SITO</button><p id="shareStatus" role="status"></p>
+<h2>YOUR PASSION. YOUR EXPERTISE. YOUR CHALLENGE.</h2>
+<p>Analysis, information and communication in sport.</p><p class="notice">Prova gratuitamente le simulazioni e la community. Nessun pagamento richiesto.</p>
+<button onclick="go('account')">SIGN IN OR REGISTER FREE</button>
+<button onclick="go('games')">EXPLORE CHALLENGES</button><button type="button" id="shareSite">SHARE WEBSITE</button><p id="shareStatus" role="status"></p>
 </section>
 
-<section id="donations" style="padding:18px 20px"><div class="card" style="padding:16px"><h3 style="margin:0">❤️ DONAZIONI</h3><p>La nostra passione è il calcio. La nostra missione è aiutare gli altri.</p><p class="notice">Totale donazioni confermate</p><p class="price" id="donationTotal" aria-live="polite" style="margin:8px 0">—</p><p class="notice" id="donationStatus" role="status">Caricamento…</p><p>Donazione minima: 0,50 €</p></div></section>
-<section id="youthAssessment"><div class="card"><h2>VUOI UNA VALUTAZIONE SU TUO FIGLIO?</h2><p>Un servizio di analisi calcistica dedicato ai giovani calciatori e alle loro famiglie.</p><p>La valutazione prevede una scheda tecnica e un video di massimo 15 minuti.</p><form id="assessmentInterest"><label for="assessmentAge">Età del calciatore</label><input id="assessmentAge" type="number" min="5" max="21" required><label for="assessmentRole">Ruolo</label><input id="assessmentRole" maxlength="80" required><label><input type="checkbox" id="assessmentConsent" required style="width:auto"> Sono maggiorenne e, se il calciatore è minorenne, sono il suo genitore o tutore autorizzato.</label><p class="notice">Non inviare nomi, documenti o video di minori via email. Le modalità di invio riservato del video saranno comunicate prima della valutazione.</p><button type="submit">RICHIEDI INFORMAZIONI</button><p id="assessmentStatus" role="status"></p></form><hr><form id="assessmentUpload"><h3>INVIO VIDEO RISERVATO</h3><p>Accedi al tuo account per caricare un video (massimo 15 minuti e 50 MB).</p><label for="assessmentVideo">Filmato</label><input id="assessmentVideo" type="file" accept="video/mp4,video/webm,video/quicktime" required><label><input id="videoConsent" type="checkbox" required style="width:auto"> Confermo di essere maggiorenne e di avere le autorizzazioni necessarie per condividere il filmato.</label><button type="submit">CARICA VIDEO</button><p id="uploadStatus" role="status"></p></form></div></section>
+<section id="donations" style="padding:18px 20px"><div class="card" style="padding:16px"><h3 style="margin:0">❤️ DONATIONS</h3><p>Football is our passion. Helping others is our mission.</p><p class="notice">Totale donazioni confermate</p><p class="price" id="donationTotal" aria-live="polite" style="margin:8px 0">—</p><p class="notice" id="donationStatus" role="status">Loading…</p><p>Minimum donation: £0.50</p></div></section>
+<section id="youthAssessment"><div class="card"><h2>WOULD YOU LIKE AN ASSESSMENT OF YOUR CHILD?</h2><p>Un servizio di analisi calcistica dedicato ai giovani calciatori e alle loro famiglie.</p><p>La valutazione prevede una scheda tecnica e un video di massimo 15 minuti.</p><form id="assessmentInterest"><label for="assessmentAge">Età del calciatore</label><input id="assessmentAge" type="number" min="5" max="21" required><label for="assessmentRole">Ruolo</label><input id="assessmentRole" maxlength="80" required><label><input type="checkbox" id="assessmentConsent" required style="width:auto"> Sono maggiorenne e, se il calciatore è minorenne, sono il suo genitore o tutore autorizzato.</label><p class="notice">Non inviare nomi, documenti o video di minori via email. Le modalità di invio riservato del video saranno comunicate prima della valutazione.</p><button type="submit">RICHIEDI INFORMAZIONI</button><p id="assessmentStatus" role="status"></p></form><hr><form id="assessmentUpload"><h3>INVIO VIDEO RISERVATO</h3><p>Accedi al tuo account per caricare un video (massimo 15 minuti e 50 MB).</p><label for="assessmentVideo">Filmato</label><input id="assessmentVideo" type="file" accept="video/mp4,video/webm,video/quicktime" required><label><input id="videoConsent" type="checkbox" required style="width:auto"> Confermo di essere maggiorenne e di avere le autorizzazioni necessarie per condividere il filmato.</label><button type="submit">CARICA VIDEO</button><p id="uploadStatus" role="status"></p></form></div></section>
 <section id="games">
-<h2>LE SFIDE SEVEN ELEVEN</h2>
+<h2>SEVEN ELEVEN CHALLENGES</h2>
 <div class="grid">
 
 <div class="card">
 <h3>🏆 GOLDEN ELEVEN</h3>
-<p>10 pronostici Premier League — Jolly facoltativo</p>
+<p>10 Premier League predictions — optional Joker</p>
 <p>Demo gratuita: 1 punto senza Jolly / 2 punti con Jolly</p>
 <p class="price">2.500</p>
-<p>Jackpot dimostrativo (senza valore economico)</p>
-<button onclick="openGolden()">PARTECIPA</button>
+<p>Demo jackpot (no monetary value)</p>
+<button onclick="openGolden()">ENTER</button>
 </div>
 
 <div class="card">
 <h3>🥈 MAGIC SEVEN</h3>
-<p>6 pronostici + Jolly obbligatorio</p>
-<p>Accesso gratuito, nessun addebito.</p>
+<p>6 predictions + compulsory Joker</p>
+<p>Free access, no charge.</p>
 <p class="price">1.000</p>
-<p>Jackpot dimostrativo (senza valore economico)</p>
-<button onclick="openMagicDemo()">PARTECIPA</button>
+<p>Demo jackpot (no monetary value)</p>
+<button onclick="openMagicDemo()">ENTER</button>
 </div>
 
 <div class="card">
 <h3>🥉 SUPER 3</h3>
-<p>Tre risultati esatti — demo gratuita</p>
-<p>Accesso gratuito, nessun addebito.</p>
+<p>Three exact scores — free demo</p>
+<p>Free access, no charge.</p>
 <p class="price">500</p>
-<p>Jackpot dimostrativo (senza valore economico)</p>
-<button onclick="openSuperDemo()">PARTECIPA</button>
+<p>Demo jackpot (no monetary value)</p>
+<button onclick="openSuperDemo()">ENTER</button>
 </div>
 
 <div class="card">
 <h3>HEAD TO HEAD</h3>
 <p>Sfida individuale 1 contro 1</p>
 <p>Servizio in preparazione, nessun addebito.</p>
-<button type="button" disabled>IN PREPARAZIONE</button>
+<button type="button" disabled>COMING SOON</button>
 </div>
 
 <div class="card">
 <h3>TEAM CHALLENGE</h3>
 <p>Sfida a squadre 2 contro 2</p>
 <p>Servizio in preparazione, nessun addebito.</p>
-<button type="button" disabled>IN PREPARAZIONE</button>
+<button type="button" disabled>COMING SOON</button>
 </div>
 
 </div>
 </section>
 
 <section id="superDemo" hidden>
-<h2>SUPER 3 — ESERCIZIO GRATUITO — 14ª giornata</h2>
+<h2>SUPER 3 — ESERCIZIO GRATUITO — Matchweek 14</h2>
 <p>Scegli tre partite e prova a indovinare i risultati esatti. Nessun costo, premio, credito o conversione.</p>
-<form id="superDemoForm"><div id="superDemoMatches"></div><button type="submit" disabled>VERIFICA RISULTATI</button></form><p id="superDemoStatus" role="status"></p>
+<form id="superDemoForm"><div id="superDemoMatches"></div><button type="submit" disabled>CHECK RESULTS</button></form><p id="superDemoStatus" role="status"></p>
 </section>
 <section id="magicDemo" hidden>
-<h2>MAGIC SEVEN — TEST GRATUITO — 14ª giornata</h2>
+<h2>MAGIC SEVEN — TEST GRATUITO — Matchweek 14</h2>
 <p>Simulazione storica senza crediti, premi o classifica ufficiale. Scegli sei partite e il Jolly obbligatorio (partita con più gol). Nessun punto viene addebitato. Premi esclusivamente dimostrativi, senza valore economico.</p>
-<form id="magicDemoForm"><div id="magicDemoMatches"></div><label>Jolly <select id="magicDemoJolly" required></select></label><p><button type="submit" disabled>VERIFICA RISULTATI</button></p></form><p id="magicDemoStatus" role="status"></p>
+<form id="magicDemoForm"><div id="magicDemoMatches"></div><label>Jolly <select id="magicDemoJolly" required></select></label><p><button type="submit" disabled>CHECK RESULTS</button></p></form><p id="magicDemoStatus" role="status"></p>
 </section>
 <section id="goldenEntry" hidden>
 <h2>GOLDEN ELEVEN — DEMO GRATUITA</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.premierleague.com/fixtures">Fonte: Premier League</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 punto demo)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit" disabled>SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 punto demo)</label><select id="goldenJolly"><option value="">Without Joker</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit" disabled>SAVE DEMO ENTRY</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICHE GOLDEN 11</h2><p>Solo le schedine GOLDEN 11 partecipano alle classifiche settimanale e stagionale. MAGIC SEVEN e SUPER 3 sono esclusi.</p>
@@ -138,77 +138,77 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="subscriptions">
-<h2>ABBONAMENTI</h2><p class="notice">Iscrizione gratuita disponibile. I pagamenti degli abbonamenti avvengono tramite bunq; attivazione manuale dopo verifica del pagamento. Nessun rinnovo automatico.</p>
+<h2>SUBSCRIPTIONS</h2><p class="notice">Iscrizione gratuita disponibile. I pagamenti degli abbonamenti avvengono tramite bunq; attivazione manuale dopo verifica del pagamento. Nessun rinnovo automatico.</p>
 <div class="grid">
 
 <div class="card">
-<h3>ISCRIZIONE GRATUITA</h3>
-<p class="price">€0</p>
+<h3>FREE REGISTERON</h3>
+<p class="price">£0</p>
 <p>Iscrizione gratuita</p>
 </div>
-<div class="card"><h3>SETTIMANALE</h3><p class="price">€10</p><p>10 crediti</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a></div>
-<div class="card"><h3>MENSILE</h3><p class="price">€29,99</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
+<div class="card"><h3>WEEKLY</h3><p class="price">£10</p><p>10 crediti</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">SUBSCRIBE — PAY WITH BUNQ</a></div>
+<div class="card"><h3>MONTHLY</h3><p class="price">£29.99</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">SUBSCRIBE — PAY WITH BUNQ</a>
 </div>
 
 <div class="card">
-<h3>TRIMESTRALE</h3>
-<p class="price">€59,99</p>
-<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
+<h3>QUARTERLY</h3>
+<p class="price">£59.99</p>
+<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">SUBSCRIBE — PAY WITH BUNQ</a>
 </div>
 
 <div class="card">
-<h3>SEMESTRALE</h3>
-<p class="price">€79,99</p>
-<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
+<h3>SIX MONTHS</h3>
+<p class="price">£79.99</p>
+<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">SUBSCRIBE — PAY WITH BUNQ</a>
 </div>
 
 <div class="card">
-<h3>ANNUALE</h3>
-<p class="price">€249</p>
-<p>Crediti inclusi, senza vacanza</p>
-<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
+<h3>ANNUAL</h3>
+<p class="price">£249</p>
+<p>Credits inclusi, senza vacanza</p>
+<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">SUBSCRIBE — PAY WITH BUNQ</a>
 </div>
 
 <div class="card">
 <h3>PREMIUM</h3>
-<p class="price">€499</p>
+<p class="price">£499</p>
 <p>3 giorni di vacanza per 2 persone</p>
 <p>1 ora mensile di chat privata</p>
-<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
+<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">SUBSCRIBE — PAY WITH BUNQ</a>
 </div>
 
 <div class="card">
 <h3>PLATINUM</h3>
-<p class="price">€999</p>
+<p class="price">£999</p>
 <p>Tutti i vantaggi Premium</p>
 <p>Una settimana a Cipro per 2 persone</p>
 <p>Nissi Bliss Luxury Villa</p>
 <p>Tessera VIP annuale</p>
 <p>Voli esclusi. Secondo disponibilità.</p>
-<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
+<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">SUBSCRIBE — PAY WITH BUNQ</a>
 </div>
 
 </div>
 </section>
 
 <section id="wallet" data-protected hidden>
-<h2>PORTAFOGLIO CREDITI</h2>
+<h2>CREDIT WALLET</h2>
 <div class="grid">
 <div class="card">
-<h3>Crediti acquistati</h3>
+<h3>Credits acquistati</h3>
 <p class="price" id="purchased_credits">—</p>
 </div>
 <div class="card">
-<h3>Crediti bonus</h3>
+<h3>Credits bonus</h3>
 <p class="price" id="bonus_credits">—</p>
 </div>
 <div class="card">
-<h3>Crediti vinti</h3>
+<h3>Credits vinti</h3>
 <p class="price" id="won_credits">—</p>
 </div>
 </div>
-<p class="notice">Acquisto crediti per servizi di consulenza: 1 € = 1 credito. Accredito manuale dopo verifica del pagamento. Le simulazioni restano gratuite e senza valore economico.</p>
-<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ACQUISTA CREDITI</a><button type="button" disabled>RICHIEDI CONVERSIONE</button>
+<p class="notice">Acquisto crediti per servizi di consulenza: 1 £ = 1 credito. Accredito manuale dopo verifica del pagamento. Le simulazioni restano gratuite e senza valore economico.</p>
+<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">BUY CREDITS</a><button type="button" disabled>REQUEST CONVERSION</button>
 </section>
 
 <section id="community" data-protected hidden>
@@ -231,7 +231,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section>
-<h2>CHI SIAMO</h2>
+<h2>ABOUT US</h2>
 <div class="card">
 <h3>RICCARDO MAZZOLA</h3>
 <p>Oltre 40 anni nel mondo del calcio.</p>
@@ -241,17 +241,17 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="account">
-<h2>AREA PERSONALE</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><form id="profileForm"><label for="profileName">Nome e cognome</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA PROFILO</button></form><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button></form><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('ranking')">LE MIE SCHEDINE</button><button onclick="go('subscriptions')">ABBONAMENTI</button><p class="notice">Gli abbonamenti a pagamento non sono ancora attivi. Nessun addebito verrà effettuato.</p><button id="adminButton" type="button" hidden onclick="go('admin')">AMMINISTRATORE</button><button id="logoutButton">ESCI</button></div></div>
+<h2>MY ACCOUNT</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><form id="profileForm"><label for="profileName">Full name</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA PROFILO</button></form><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button></form><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('ranking')">LE MIE SCHEDINE</button><button onclick="go('subscriptions')">SUBSCRIPTIONS</button><p class="notice">Gli abbonamenti a pagamento non sono ancora attivi. Nessun addebito verrà effettuato.</p><button id="adminButton" type="button" hidden onclick="go('admin')">AMMINISTRATORE</button><button id="logoutButton">SIGN OUT</button></div></div>
 <div class="grid" id="authForms">
 
 <div class="card">
-<h3>ACCEDI</h3>
-<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">ACCEDI</button></form><button type="button" id="resetPasswordButton">PASSWORD DIMENTICATA?</button>
+<h3>SIGN IN</h3>
+<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">SIGN IN</button></form><button type="button" id="resetPasswordButton">FORGOT PASSWORD?</button>
 </div>
 
 <div class="card">
-<h3>REGISTRATI</h3>
-<form id="signupForm"><input id="signupName" type="text" placeholder="Nome e cognome" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimo 8 caratteri)" required minlength="8" autocomplete="new-password"><button type="submit">CREA ACCOUNT</button></form>
+<h3>REGISTER</h3>
+<form id="signupForm"><input id="signupName" type="text" placeholder="Full name" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimo 8 caratteri)" required minlength="8" autocomplete="new-password"><button type="submit">CREATE ACCOUNT</button></form>
 </div>
 
 </div>
@@ -259,10 +259,10 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><button onclick="go('community')">COMMUNITY</button><button onclick="go('ranking')">CLASSIFICHE</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/twoxtspddewcqyshvosg/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
 <section>
-<h2>PORTA UN AMICO</h2>
+<h2>REFER A FRIEND</h2>
 <div class="card">
 <p>Invita un amico con il tuo link personale. Riceverai 10 crediti bonus non prelevabili dopo la conferma del suo primo abbonamento.</p>
-<button type="button" id="personalInvite">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p>
+<button type="button" id="personalInvite">INVITE A FRIEND</button><p id="inviteStatus" role="status"></p>
 </div>
 </section>
 
@@ -298,7 +298,7 @@ async function verificaConnessione() {
     if (error) throw error;
     console.log("Supabase inizializzato");
   } catch (error) {
-    console.error("Errore Supabase:", error.message);
+    console.error("Error Supabase:", error.message);
   }
 }
 if (supabaseClient) verificaConnessione();
@@ -361,7 +361,7 @@ async function submitAuth(event, action) {
   const button = event.currentTarget.querySelector("button");
   button.disabled = true;
   msg("Attendere...");
-  try { if (!supabaseClient) throw new Error("Servizio di autenticazione non disponibile. Ricarica la pagina."); await action(); } catch (error) { msg("Errore: " + error.message); }
+  try { if (!supabaseClient) throw new Error("Servizio di autenticazione non disponibile. Ricarica la pagina."); await action(); } catch (error) { msg("Error: " + error.message); }
   finally { button.disabled = false; }
 }
 el("loginForm").addEventListener("submit", event => submitAuth(event, async () => {
@@ -385,7 +385,7 @@ el("profileForm").addEventListener("submit", event => submitAuth(event, async ()
 el("passwordChangeForm").addEventListener("submit", event => submitAuth(event, async () => {
  const {error}=await supabaseClient.auth.updateUser({password:el("newPassword").value});
  if(error) throw error;
- el("passwordChangeForm").reset();msg("Password aggiornata.");
+ el("passwordChangeForm").reset();msg("Password agmatchweek.");
 }));
 el("resetPasswordButton").addEventListener("click", async () => {
  const email=el("loginEmail").value.trim(),button=el("resetPasswordButton");
@@ -395,7 +395,7 @@ el("resetPasswordButton").addEventListener("click", async () => {
 });
 supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session){setTimeout(()=>{go("account");el("newPassword").focus();msg("Inserisci una nuova password.");},0);}});
 el("logoutButton").addEventListener("click", async () => {
-  try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Errore: "+error.message); }
+  try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Error: "+error.message); }
 });
 </script>
 <script>
@@ -407,7 +407,7 @@ async function loadCommunity(session) {
  if(request!==communityRequest)return;
  if(error){el("communityStatus").textContent=error.message;return;}
  el("communityStatus").textContent=data.length?"":"Nessun messaggio.";
- for(const post of data){const p=document.createElement("p");p.textContent=new Date(post.created_at).toLocaleString("it-IT")+" — "+post.body;feed.append(p);}
+ for(const post of data){const p=document.createElement("p");p.textContent=new Date(post.created_at).toLocaleString("en-GB")+" — "+post.body;feed.append(p);}
 }
 el("communityPublish").addEventListener("click",async()=>{
  const button=el("communityPublish"),body=el("communityBody").value.trim();
@@ -425,7 +425,7 @@ let magicDemoFixtures=[];
 let superFixtures=[];
 async function openSuperDemo(){
  const section=el("superDemo"), target=el("superDemoMatches"), status=el("superDemoStatus"), button=el("superDemoForm").querySelector("button");
- section.hidden=false;go("superDemo");target.replaceChildren();button.disabled=true;status.textContent="Caricamento...";
+ section.hidden=false;go("superDemo");target.replaceChildren();button.disabled=true;status.textContent="Loading...";
  try{
  const {data,error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});
  if(error)throw error;
@@ -441,7 +441,7 @@ async function openSuperDemo(){
  select.addEventListener("change",()=>{const picks=[...target.querySelectorAll("select")].filter(i=>i.value);if(picks.length>3){select.value="";status.textContent="Puoi scegliere al massimo tre partite.";}else{status.textContent="Partite selezionate: "+picks.length+"/3."; }});
  }
  status.textContent="Seleziona esattamente tre risultati. ALTRO indica almeno una squadra con 5 o più gol.";button.disabled=false;
- }catch(e){status.textContent="Errore: "+e.message;}
+ }catch(e){status.textContent="Error: "+e.message;}
 }
 el("superDemoForm").addEventListener("submit",e=>{
  e.preventDefault();const status=el("superDemoStatus"),picks=[...el("superDemoMatches").querySelectorAll("select")].filter(i=>i.value);
@@ -451,16 +451,16 @@ el("superDemoForm").addEventListener("submit",e=>{
 });
 async function openMagicDemo(){
  const section=el("magicDemo"),status=el("magicDemoStatus"),target=el("magicDemoMatches"),form=el("magicDemoForm"),jolly=el("magicDemoJolly");
- section.hidden=false;go("magicDemo");form.querySelector("button").disabled=true;target.replaceChildren();jolly.replaceChildren(new Option("Scegli Jolly",""));status.textContent="Caricamento 14ª giornata...";
+ section.hidden=false;go("magicDemo");form.querySelector("button").disabled=true;target.replaceChildren();jolly.replaceChildren(new Option("Scegli Jolly",""));status.textContent="Loading Matchweek 14...";
  try{
  const {data,error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});
  if(error)throw error;
  const ms=(data?.matches||[]).filter(m=>Number(m.matchday)===14&&m.status==="FINISHED"&&Number.isInteger(m.score?.fullTime?.home)&&Number.isInteger(m.score?.fullTime?.away));
- if(ms.length!==10||new Set(ms.map(m=>m.id)).size!==10)throw Error("La fonte non restituisce tutte le dieci partite concluse della 14ª giornata.");
+ if(ms.length!==10||new Set(ms.map(m=>m.id)).size!==10)throw Error("La fonte non restituisce tutte le dieci partite concluse della Matchweek 14.");
  magicDemoFixtures=ms;
- for(const m of ms){const name=m.homeTeam.name+" — "+m.awayTeam.name;const label=document.createElement("label");label.textContent=name;const select=document.createElement("select");select.dataset.matchId=String(m.id);select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";for(const [v,t] of [["","Non selezionata"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]])select.add(new Option(t,v));label.append(select);target.append(label);jolly.add(new Option(name,String(m.id)));}
- status.textContent="14ª giornata: scegli esattamente sei pronostici.";form.querySelector("button").disabled=false;
- }catch(e){status.textContent="Errore: "+e.message;}
+ for(const m of ms){const name=m.homeTeam.name+" — "+m.awayTeam.name;const label=document.createElement("label");label.textContent=name;const select=document.createElement("select");select.dataset.matchId=String(m.id);select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";for(const [v,t] of [["","Non selezionata"],["1","1 — Home"],["X","X — Draw"],["2","2 — Away"]])select.add(new Option(t,v));label.append(select);target.append(label);jolly.add(new Option(name,String(m.id)));}
+ status.textContent="Matchweek 14: scegli esattamente sei pronostici.";form.querySelector("button").disabled=false;
+ }catch(e){status.textContent="Error: "+e.message;}
 }
 el("magicDemoForm").addEventListener("submit",e=>{
  e.preventDefault();const status=el("magicDemoStatus"),picks=[...el("magicDemoMatches").querySelectorAll("select")].filter(s=>s.value);
@@ -480,7 +480,7 @@ async function openGolden(){
 
  if(matches.dataset.loading==="1")return;
  matches.replaceChildren();
- matches.dataset.loading="1";status.textContent="Caricamento partite ufficiali...";
+ matches.dataset.loading="1";status.textContent="Loading partite ufficiali...";
  const button=el("goldenForm").querySelector('button[type="submit"]');button.disabled=true;
  try{
  if(!supabaseClient)throw new Error("Servizio non disponibile");
@@ -490,19 +490,19 @@ async function openGolden(){
  const groups=new Map();
  for(const m of data.matches){if(!groups.has(m.matchday))groups.set(m.matchday,[]);groups.get(m.matchday).push(m);}
  const fixtures=[...groups.entries()].sort((a,b)=>Number(a[0])-Number(b[0])).find(([day,ms])=>ms.length===10&&ms.every(m=>["SCHEDULED","TIMED"].includes(m.status)&&Date.parse(m.utcDate)>Date.now()));
- if(!fixtures)throw new Error("Nessuna giornata futura completa disponibile");
+ if(!fixtures)throw new Error("Nessuna matchweek futura completa disponibile");
  matches.replaceChildren();
- el("goldenJolly").replaceChildren(new Option("Senza Jolly",""));
+ el("goldenJolly").replaceChildren(new Option("Without Joker",""));
  el("goldenCost").textContent="Costo demo: 1 punto";
  for(const m of fixtures[1].sort((a,b)=>Date.parse(a.utcDate)-Date.parse(b.utcDate))){
  const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;
  const select=document.createElement("select");select.dataset.matchId=String(m.id);select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
- for(const [value,name] of [["","Scegli pronostico"],["1","1 — Casa"],["X","X — Pareggio"],["2","2 — Trasferta"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
+ for(const [value,name] of [["","Choose prediction"],["1","1 — Home"],["X","X — Draw"],["2","2 — Away"]]){const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);}
  label.append(select);matches.append(label);
  el("goldenJolly").append(new Option(m.homeTeam.name+" — "+m.awayTeam.name,String(m.id)));
  }
- status.textContent="Premier League — giornata "+fixtures[0]+" — prossima giornata (DEMO)";button.disabled=false;
- }catch(e){status.textContent="Errore caricamento partite: "+e.message;matches.replaceChildren();}
+ status.textContent="Premier League — matchweek "+fixtures[0]+" — prossima matchweek (DEMO)";button.disabled=false;
+ }catch(e){status.textContent="Error caricamento partite: "+e.message;matches.replaceChildren();}
  finally{delete matches.dataset.loading;}
 }
 const goldenForm=el("goldenForm");
@@ -513,14 +513,14 @@ async function loadRemoteHistory(session){
  const request=++historyRequest, target=el("remoteHistory"), status=el("remoteHistoryStatus");
  target.replaceChildren();
  if(!session){status.textContent="Accedi per visualizzare le schedine.";return;}
- status.textContent="Caricamento...";
+ status.textContent="Loading...";
  try{
  const {data,error}=await supabaseClient.from("golden_demo_entries").select("code,picks,jolly,cost,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(100);
  if(request!==historyRequest)return;
  if(error)throw error;
  const labels=await goldenMatchLabels();if(request!==historyRequest)return;
  status.textContent=data.length?"Ultime "+data.length+" schedine registrate":"Nessuna schedina registrata.";
- for(const e of data){const p=document.createElement("p");p.textContent="DEMO-"+e.code+" — "+new Date(e.created_at).toLocaleString("it-IT")+" — "+(Array.isArray(e.picks)?e.picks.length:0)+" pronostici — "+e.cost+" punti demo utilizzati"+(e.jolly?" — Jolly: "+(labels.get(String(e.jolly))||e.jolly):"");target.append(p);}
+ for(const e of data){const p=document.createElement("p");p.textContent="DEMO-"+e.code+" — "+new Date(e.created_at).toLocaleString("en-GB")+" — "+(Array.isArray(e.picks)?e.picks.length:0)+" pronostici — "+e.cost+" punti demo utilizzati"+(e.jolly?" — Jolly: "+(labels.get(String(e.jolly))||e.jolly):"");target.append(p);}
  }catch(e){if(request===historyRequest)status.textContent="Storico non disponibile: "+e.message;}
 }
 function readDemo(){try{const d=JSON.parse(localStorage.getItem(demoKey));if(d&&Number.isInteger(d.balance)&&Array.isArray(d.entries))return d;}catch{}return {balance:10,entries:[]};}
@@ -564,7 +564,7 @@ let goldenScoresRequest=0;
 async function loadGoldenScores(){
  const request=++goldenScoresRequest;
  const status=document.getElementById("goldenScoresStatus"), target=document.getElementById("goldenScores");
- target.replaceChildren(); status.textContent="Caricamento...";
+ target.replaceChildren(); status.textContent="Loading...";
  try {
   if(!supabaseClient) throw new Error("Servizio non disponibile");
   const {data:{user},error:authError}=await supabaseClient.auth.getUser();
@@ -587,7 +587,7 @@ let rankingRequest=0;
 async function loadRankings(){
  const request=++rankingRequest, weekly=el("weeklyRanking"), seasonal=el("seasonRanking"), day=el("rankingDay");
  const previous=day.value;
- weekly.textContent=seasonal.textContent="Caricamento...";
+ weekly.textContent=seasonal.textContent="Loading...";
  day.replaceChildren();
  try{
   if(!supabaseClient)throw Error("Servizio non disponibile");
@@ -602,7 +602,7 @@ async function loadRankings(){
   if(w.error||t.error)throw Error("Classifiche non disponibili");
   const rows=w.data||[], totals=t.data||[];
   const keys=[...new Set(rows.map(r=>r.season+"-"+r.matchday))];
-  for(const key of keys){const [season,matchday]=key.split("-");day.add(new Option(matchday+"ª giornata — stagione "+season,key));}
+  for(const key of keys){const [season,matchday]=key.split("-");day.add(new Option(matchday+"ª matchweek — stagione "+season,key));}
   if(keys.includes(previous))day.value=previous;
   function render(target,items,extra){
    target.replaceChildren();
@@ -614,7 +614,7 @@ async function loadRankings(){
  }catch(e){if(request===rankingRequest)weekly.textContent=seasonal.textContent="Impossibile caricare le classifiche. Riprova.";}
 }
 document.getElementById("refreshGoldenScores").addEventListener("click",loadRankings);
-supabaseClient?.auth.onAuthStateChange(()=>{++rankingRequest;el("rankingDay").replaceChildren();el("weeklyRanking").textContent=el("seasonRanking").textContent="Caricamento...";setTimeout(loadRankings,0);});
+supabaseClient?.auth.onAuthStateChange(()=>{++rankingRequest;el("rankingDay").replaceChildren();el("weeklyRanking").textContent=el("seasonRanking").textContent="Loading...";setTimeout(loadRankings,0);});
 loadRankings();
 
 supabaseClient?.auth.onAuthStateChange(()=>{++goldenScoresRequest;document.getElementById("goldenScores").replaceChildren();setTimeout(loadGoldenScores,0);});
@@ -629,7 +629,7 @@ async function refreshDonationCounter(){
  if(!supabaseClient)throw Error("Unavailable");
  const {data,error}=await supabaseClient.from("donation_counter").select("total_cents,donation_count").single();
  if(error||!data)throw Error("Unavailable");
- total.textContent=new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(data.total_cents)/100);
+ total.textContent=new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(data.total_cents)/100);
  status.textContent=Number(data.donation_count)+" donazioni confermate";
  }catch{total.textContent="—";status.textContent="Contatore temporaneamente non disponibile.";}
 }
@@ -657,7 +657,7 @@ document.getElementById("assessmentUpload").addEventListener("submit",async even
  if(!file||!extensions[file.type]||file.size>52428800)throw Error("Seleziona un video MP4, WebM o MOV di massimo 50 MB.");
  const duration=await new Promise((resolve,reject)=>{const v=document.createElement("video"),url=URL.createObjectURL(file);const finish=(ok)=>{clearTimeout(timer);URL.revokeObjectURL(url);ok?resolve(v.duration):reject(Error("Impossibile verificare la durata."));};const timer=setTimeout(()=>finish(false),15000);v.preload="metadata";v.onloadedmetadata=()=>finish(true);v.onerror=()=>finish(false);v.src=url;});
  if(!Number.isFinite(duration)||duration>900||duration<=0)throw Error("Durata massima: 15 minuti.");
- status.textContent="Caricamento in corso…";
+ status.textContent="Loading in corso…";
  const path=data.user.id+"/"+crypto.randomUUID()+"."+extensions[file.type];
  const result=await supabaseClient.storage.from("assessment-videos").upload(path,file,{contentType:file.type,upsert:false});
  if(result.error)throw result.error;
