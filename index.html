@@ -261,7 +261,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section>
 <h2>REFER A FRIEND</h2>
 <div class="card">
-<p>Invita un amico con il tuo link personale. Riceverai 10 credits bonus non prelevabili dopo la conferma del suo primo abbonamento.</p>
+<p>Invite a friend using your personal link. You will receive 10 non-withdrawable bonus credits once their first subscription is confirmed.</p>
 <button type="button" id="personalInvite">INVITE A FRIEND</button><p id="inviteStatus" role="status"></p>
 </div>
 </section>
@@ -292,7 +292,7 @@ const supabaseClient = window.supabase?.createClient(
 "https://twoxtspddewcqyshvosg.supabase.co",
 "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR3b3h0c3BkZGV3Y3F5c2h2b3NnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzc5ODAsImV4cCI6MjExMjc1Mzk4MH0.OhnFAicnM7pU1DZITM4eZoKqYlqlrjHaJlXgIolyKB0"
 );
-async function verificaConnessione() {
+async function checkConnection() {
   try {
     const { error } = await supabaseClient.auth.getSession();
     if (error) throw error;
@@ -301,7 +301,7 @@ async function verificaConnessione() {
     console.error("Error Supabase:", error.message);
   }
 }
-if (supabaseClient) verificaConnessione();
+if (supabaseClient) checkConnection();
 const el = id => document.getElementById(id);
 const msg = value => { el("authMessage").textContent = value; };
 let adminCheck=0;
@@ -437,7 +437,7 @@ async function openSuperDemo(){
  select.style.cssText="display:block;width:100%;margin:8px 0;padding:14px;background:#222;color:white;border:1px solid #777;border-radius:5px";
  select.add(new Option("Choose score (or leave blank)",""));
  for(let h=0;h<=4;h++)for(let a=0;a<=4;a++)select.add(new Option(h+"-"+a,h+"-"+a));
- select.add(new Option("OTHER","ALTRO"));label.append(select);target.append(label);
+ select.add(new Option("OTHER","OTHER"));label.append(select);target.append(label);
  select.addEventListener("change",()=>{const picks=[...target.querySelectorAll("select")].filter(i=>i.value);if(picks.length>3){select.value="";status.textContent="You can choose up to three matches.";}else{status.textContent="Selected matches: "+picks.length+"/3."; }});
  }
  status.textContent="Choose exactly three scores. OTHER means at least one team scores 5 or more goals.";button.disabled=false;
@@ -445,8 +445,8 @@ async function openSuperDemo(){
 }
 el("superDemoForm").addEventListener("submit",e=>{
  e.preventDefault();const status=el("superDemoStatus"),picks=[...el("superDemoMatches").querySelectorAll("select")].filter(i=>i.value);
- if(picks.length!==3||picks.some(i=>i.value!=="ALTRO"&&!/^[0-4]-[0-4]$/.test(i.value))){status.textContent="Choose exactly three scores.";return;}
- const correct=picks.filter(i=>{const m=superFixtures.find(m=>String(m.id)===i.dataset.matchId);if(!m)return false;const {home,away}=m.score.fullTime;return i.value==="ALTRO"?(home>4||away>4):i.value===home+"-"+away;}).length;
+ if(picks.length!==3||picks.some(i=>i.value!=="OTHER"&&!/^[0-4]-[0-4]$/.test(i.value))){status.textContent="Choose exactly three scores.";return;}
+ const correct=picks.filter(i=>{const m=superFixtures.find(m=>String(m.id)===i.dataset.matchId);if(!m)return false;const {home,away}=m.score.fullTime;return i.value==="OTHER"?(home>4||away>4):i.value===home+"-"+away;}).length;
  status.textContent="Exact scores: "+correct+"/3. Free exercise, no prize.";
 });
 async function openMagicDemo(){
