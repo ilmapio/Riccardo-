@@ -46,6 +46,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <nav>
 <a href="#home">Home</a>
+<a href="#donations">Donazioni</a>
 <a href="#games">Pronostici</a>
 <a href="#ranking">Classifica GOLDEN 11</a>
 <a href="#subscriptions">Abbonamenti</a>
@@ -63,6 +64,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <button onclick="go('games')">SCOPRI LE SFIDE</button><button type="button" id="shareSite">CONDIVIDI IL SITO</button><p id="shareStatus" role="status"></p>
 </section>
 
+<section id="donations" style="padding:18px 20px"><div class="card" style="padding:16px"><h3 style="margin:0">❤️ DONAZIONI</h3><p>La nostra passione è il calcio. La nostra missione è aiutare gli altri.</p><p class="notice">Totale donazioni confermate</p><p class="price" id="donationTotal" aria-live="polite" style="margin:8px 0">—</p><p class="notice" id="donationStatus" role="status">Caricamento…</p><p>Donazione minima: 0,50 €</p></div></section>
 <section id="games">
 <h2>LE SFIDE SEVEN ELEVEN</h2>
 <div class="grid">
@@ -618,4 +620,18 @@ loadGoldenScores();
 let syncRunning=false;
 async function syncGolden(){if(syncRunning||document.hidden||!supabaseClient)return;syncRunning=true;try{const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return;const {error}=await supabaseClient.functions.invoke("serie-a-matches",{body:{}});if(!error){await Promise.all([loadGoldenScores(),loadRankings()]);}}finally{syncRunning=false;}}
 setInterval(()=>syncGolden().catch(()=>{}),300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncGolden().catch(()=>{});});setTimeout(()=>syncGolden().catch(()=>{}),1000);
-</script></body></html>
+</script><script>
+async function refreshDonationCounter(){
+ const total=document.getElementById("donationTotal"),status=document.getElementById("donationStatus");
+ try {
+ if(!supabaseClient)throw Error("Unavailable");
+ const {data,error}=await supabaseClient.from("donation_counter").select("total_cents,donation_count").single();
+ if(error||!data)throw Error("Unavailable");
+ total.textContent=new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(data.total_cents)/100);
+ status.textContent=Number(data.donation_count)+" donazioni confermate";
+ }catch{total.textContent="—";status.textContent="Contatore temporaneamente non disponibile.";}
+}
+refreshDonationCounter();
+setInterval(refreshDonationCounter,60000);
+</script>
+</body></html>
