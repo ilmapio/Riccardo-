@@ -203,8 +203,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p class="price" id="won_credits">—</p>
 </div>
 </div>
-<p class="notice">Acquisto crediti non ancora disponibile: le simulazioni restano gratuite e senza valore economico.</p>
-<button type="button" disabled>RICHIEDI CONVERSIONE</button>
+<p class="notice">Acquisto crediti per servizi di consulenza: 1 € = 1 credito. Accredito manuale dopo verifica del pagamento. Le simulazioni restano gratuite e senza valore economico.</p>
+<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ACQUISTA CREDITI</a><button type="button" disabled>RICHIEDI CONVERSIONE</button>
 </section>
 
 <section id="community" data-protected hidden>
@@ -257,8 +257,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section>
 <h2>PORTA UN AMICO</h2>
 <div class="card">
-<p>Programma inviti in preparazione. Nessun bonus viene attualmente assegnato.</p>
-<button type="button" disabled>IN PREPARAZIONE</button>
+<p>Invita un amico a registrarsi. Il bonus previsto è di 10 crediti non prelevabili, soggetto a verifica. L’accredito non è ancora attivo.</p>
+<button type="button" onclick="document.getElementById('shareSite').click()">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p>
 </div>
 </section>
 
@@ -276,7 +276,7 @@ function go(id){
   if(target?.hasAttribute("data-protected") && target.hidden){document.getElementById("account").scrollIntoView({behavior:"smooth"});return;}
   target?.scrollIntoView({behavior:"smooth"});
 }
-document.getElementById("shareSite").addEventListener("click",async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",text:"Scopri le simulazioni gratuite e la community sportiva.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById("shareStatus").textContent="Link copiato.";}else{document.getElementById("shareStatus").textContent=url;}}catch(e){if(e.name!=="AbortError")document.getElementById("shareStatus").textContent=url;}});
+document.getElementById("shareSite").addEventListener("click",async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",text:"Scopri le simulazioni gratuite e la community sportiva.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById("shareStatus").textContent="Link copiato.";document.getElementById("inviteStatus").textContent="Link copiato.";}else{document.getElementById("shareStatus").textContent=url;}}catch(e){if(e.name!=="AbortError")document.getElementById("shareStatus").textContent=url;}});
 function pending(){
 alert("Funzione non ancora attiva.");
 }
