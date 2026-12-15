@@ -215,7 +215,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="about"><h2>CHI SIAMO</h2><div class="card"><p>SEVEN ELEVEN è un'associazione culturale no profit che, con il supporto di Mazzola Communication, si occupa di analizzare, approfondire e commentare gli eventi sportivi riguardanti il mondo del calcio.</p><p>Informiamo i nostri utenti, li rendiamo partecipi e condividiamo con loro esperienze, conoscenze e cultura calcistica.</p><p>Offriamo inoltre un servizio di consulenza dedicato ai bambini delle scuole calcio e alle loro famiglie, con l'obiettivo di aiutarli a evitare errori e accompagnarli nel miglior percorso di crescita sportiva e personale.</p><p>Il nostro contributo vuole andare oltre lo sport: aiutare chi sta bene a crescere e sostenere chi sta male o si trova in difficoltà, devolvendo integralmente i nostri profitti in beneficenza.</p><p><strong>La nostra passione è il calcio. La nostra missione è aiutare gli altri.</strong></p></div></section>
 
 <section id="account">
-<h2>AREA PERSONALE</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><form id="profileForm"><label for="profileName">Nome e cognome</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA PROFILO</button></form><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button></form><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('subscriptions')">ABBONAMENTI</button><p class="notice">Gli abbonamenti a pagamento non sono ancora attivi. Nessun addebito verrà effettuato.</p><button id="adminButton" type="button" hidden onclick="go('admin')">AMMINISTRATORE</button><button id="logoutButton">ESCI</button></div></div>
+<h2>AREA PERSONALE</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><form id="profileForm"><label for="profileName">Nome e cognome</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA PROFILO</button></form><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button></form><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('subscriptions')">ABBONAMENTI</button><p class="notice">Gli abbonamenti vengono attivati manualmente dopo la verifica del pagamento.</p><button id="adminButton" type="button" hidden onclick="go('admin')">AMMINISTRATORE</button><button id="logoutButton">ESCI</button></div></div>
 <div class="grid" id="authForms">
 
 <div class="card">
@@ -231,7 +231,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
-<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
+<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><h3>Richieste di abbonamento</h3><button type="button" id="loadSubscriptions">AGGIORNA RICHIESTE</button><p id="adminSubscriptionStatus" role="status"></p><div id="adminSubscriptionList"></div><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
 <section id="referFriend"><h2>PORTA UN AMICO</h2><div class="card"><p>Se ti piace il nostro sito, invita i tuoi amici e condividi con loro la passione per il calcio e la solidarietà.</p><p>Il progetto prevede 3 crediti omaggio per il tuo amico alla prima registrazione gratuita e 10 crediti bonus non convertibili per te dopo la conferma del suo primo abbonamento.</p><p>Utilizza il tuo link personale per invitare amici e parenti a entrare nella community SEVEN ELEVEN.</p><p><strong>Più siamo, più possiamo aiutare.</strong></p><button type="button" id="personalInvite">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p></div></section>
 
 <section id="quiz"><h2>QUIZ – Divertirsi per aiutare</h2><div class="card"><p>I nostri quiz nascono per farvi divertire e vivere il calcio in modo diverso, riportandovi alle emozioni degli anni Ottanta e alla tradizione della vecchia schedina del Totocalcio.</p><p>Un modo per mettere alla prova la vostra conoscenza del calcio, condividere la vostra passione e contribuire a una causa importante.</p><p>Tutti i proventi saranno devoluti integralmente in beneficenza.</p><p>Il progetto prevede la possibilità di ottenere crediti da destinare a donazioni per aiutare le persone in difficoltà, oltre a premi come vacanze al mare, omaggi e regali a sorpresa, secondo il regolamento delle iniziative.</p><p>Inoltre, proponiamo qualcosa di assolutamente originale: i Testa a Testa (Head to Head) e i Doppi Incrociati (Team Challenge), pensati per misurarvi con i vostri amici e parenti, individualmente o in coppia, condividendo la passione per il calcio e lo spirito della competizione.</p><p class="notice">Le sfide non sono ancora attive.</p><p><strong>Divertirsi, condividere la passione per il calcio e aiutare chi ne ha bisogno.</strong></p><button onclick="go('games')">SCOPRI LE SFIDE</button></div></section>
@@ -460,5 +460,43 @@ const link=document.createElement('a');link.href=url;link.target='_blank';link.r
 }catch(e){status.textContent='Impossibile registrare la richiesta. Riprova o contatta l’assistenza.';}finally{b.disabled=false;}
 });
 });
+</script>
+<script>
+(()=>{
+const list=document.getElementById('adminSubscriptionList'), status=document.getElementById('adminSubscriptionStatus'), load=document.getElementById('loadSubscriptions');
+const labels={weekly:'Settimanale',monthly:'Mensile',quarterly:'Trimestrale',semiannual:'Semestrale',annual:'Annuale',premium:'Premium',platinum:'Platinum'};
+async function refresh(){
+list.replaceChildren();status.textContent='Caricamento…';
+try{
+const {data:auth,error:authError}=await supabaseClient.auth.getUser();
+if(authError||auth.user?.app_metadata?.role!=='admin')throw Error('Accesso non autorizzato');
+const {data,error}=await supabaseClient.from('subscriptions').select('id,user_id,plan,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+if(error)throw error;
+status.textContent=data.length?'Richieste in attesa: '+data.length:'Nessuna richiesta in attesa.';
+for(const item of data){
+const card=document.createElement('div');card.className='card';
+const p=document.createElement('p');p.textContent=(labels[item.plan]||item.plan)+' — '+new Date(item.created_at).toLocaleString('it-IT')+' — Utente: '+item.user_id+' — Richiesta: '+item.id;
+const ref=document.createElement('input');ref.placeholder='Riferimento pagamento verificato';ref.setAttribute('aria-label','Riferimento pagamento verificato');ref.maxLength=200;
+const expiry=document.createElement('input');expiry.type='date';expiry.setAttribute('aria-label','Data di scadenza concordata');
+const btn=document.createElement('button');btn.type='button';btn.textContent='ATTIVA DOPO VERIFICA';
+btn.onclick=async()=>{
+if(!ref.value.trim()||!expiry.value){status.textContent='Inserisci riferimento del pagamento e data di scadenza.';return;}
+const now=new Date(), end=new Date(expiry.value+'T23:59:59');
+if(!Number.isFinite(end.getTime())||end<=now){status.textContent='Scadenza non valida.';return;}
+if(!confirm('Confermi di aver ricevuto e verificato il pagamento reale?'))return;
+btn.disabled=true;
+try{
+const {data,error}=await supabaseClient.from('subscriptions').update({status:'active',activated_at:now.toISOString(),expires_at:end.toISOString(),payment_reference:ref.value.trim()}).eq('id',item.id).eq('status','pending').select('id').single();
+if(error||!data)throw error||Error('Richiesta non aggiornata');
+await refresh();status.textContent='Abbonamento attivato. '+status.textContent;
+}catch(e){status.textContent='Attivazione non riuscita. Verifica riferimento e autorizzazioni.';btn.disabled=false;}
+};
+card.append(p,ref,expiry,btn);list.append(card);
+}
+}catch(e){status.textContent='Impossibile caricare le richieste.';}
+}
+load.addEventListener('click',refresh);
+supabaseClient?.auth.onAuthStateChange(()=>{list.replaceChildren();status.textContent='';});
+})();
 </script>
 </body></html>
