@@ -44,6 +44,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
   window.addEventListener('load',openHome);
 })();
 </script>
+<link rel="manifest" href="./manifest.webmanifest">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));}</script>
 </head>
 <body>
 
