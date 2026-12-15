@@ -1,0 +1,15 @@
+{
+  "name": "SEVEN ELEVEN — Sport Analysis & Consulting",
+  "short_name": "SEVEN ELEVEN",
+  "lang": "it",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#090909",
+  "theme_color": "#090909"
+}
