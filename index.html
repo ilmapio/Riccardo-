@@ -231,7 +231,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
-<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><h3>Richieste di abbonamento</h3><button type="button" id="loadSubscriptions">AGGIORNA RICHIESTE</button><p id="adminSubscriptionStatus" role="status"></p><div id="adminSubscriptionList"></div><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
+<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><h3>Richieste di abbonamento</h3><button type="button" id="loadSubscriptions">AGGIORNA RICHIESTE</button><p id="adminSubscriptionStatus" role="status"></p><div id="adminSubscriptionList"></div><h3>Accrediti acquistati per consulenza</h3><button type="button" id="loadCreditWallets">CARICA PORTAFOGLI</button><form id="manualCreditForm"><label for="creditUser">Utente</label><select id="creditUser" required></select><label for="creditAmount">Importo ricevuto in euro (minimo 5)</label><input id="creditAmount" type="number" min="5" step="1" required><label for="creditReference">Riferimento univoco del pagamento</label><input id="creditReference" maxlength="200" required><button type="submit">ACCREDITA DOPO VERIFICA</button></form><p id="manualCreditStatus" role="status"></p><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
 <section id="referFriend"><h2>PORTA UN AMICO</h2><div class="card"><p>Se ti piace il nostro sito, invita i tuoi amici e condividi con loro la passione per il calcio e la solidarietà.</p><p>Il progetto prevede 3 crediti omaggio per il tuo amico alla prima registrazione gratuita e 10 crediti bonus non convertibili per te dopo la conferma del suo primo abbonamento.</p><p>Utilizza il tuo link personale per invitare amici e parenti a entrare nella community SEVEN ELEVEN.</p><p><strong>Più siamo, più possiamo aiutare.</strong></p><button type="button" id="personalInvite">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p></div></section>
 
 <section id="quiz"><h2>QUIZ – Divertirsi per aiutare</h2><div class="card"><p>I nostri quiz nascono per farvi divertire e vivere il calcio in modo diverso, riportandovi alle emozioni degli anni Ottanta e alla tradizione della vecchia schedina del Totocalcio.</p><p>Un modo per mettere alla prova la vostra conoscenza del calcio, condividere la vostra passione e contribuire a una causa importante.</p><p>Tutti i proventi saranno devoluti integralmente in beneficenza.</p><p>Il progetto prevede la possibilità di ottenere crediti da destinare a donazioni per aiutare le persone in difficoltà, oltre a premi come vacanze al mare, omaggi e regali a sorpresa, secondo il regolamento delle iniziative.</p><p>Inoltre, proponiamo qualcosa di assolutamente originale: i Testa a Testa (Head to Head) e i Doppi Incrociati (Team Challenge), pensati per misurarvi con i vostri amici e parenti, individualmente o in coppia, condividendo la passione per il calcio e lo spirito della competizione.</p><p class="notice">Le sfide non sono ancora attive.</p><p><strong>Divertirsi, condividere la passione per il calcio e aiutare chi ne ha bisogno.</strong></p><button onclick="go('games')">SCOPRI LE SFIDE</button></div></section>
@@ -497,6 +497,27 @@ card.append(p,ref,expiry,btn);list.append(card);
 }
 load.addEventListener('click',refresh);
 supabaseClient?.auth.onAuthStateChange(()=>{list.replaceChildren();status.textContent='';});
+})();
+</script>
+<script>
+(()=>{
+const sel=document.getElementById('creditUser'),status=document.getElementById('manualCreditStatus'),form=document.getElementById('manualCreditForm');
+async function load(){
+sel.replaceChildren();
+const {data:auth,error:ae}=await supabaseClient.auth.getUser();
+if(ae||auth.user?.app_metadata?.role!=='admin')throw Error('Non autorizzato');
+const {data,error}=await supabaseClient.from('wallets').select('user_id,purchased_credits').order('user_id').limit(100);
+if(error)throw error;
+for(const w of data){const o=document.createElement('option');o.value=w.user_id;o.textContent=w.user_id+' — acquistati: '+w.purchased_credits;sel.append(o);}
+}
+document.getElementById('loadCreditWallets').onclick=async()=>{try{await load();status.textContent='Portafogli caricati.';}catch{status.textContent='Caricamento non riuscito.';}};
+form.onsubmit=async e=>{e.preventDefault();const user=sel.value,amount=Number(document.getElementById('creditAmount').value),ref=document.getElementById('creditReference').value.trim(),btn=form.querySelector('button');
+if(!user||!Number.isSafeInteger(amount)||amount<5||!ref)return;
+if(!confirm('Confermi il pagamento reale di €'+amount+' per questo utente?'))return;
+btn.disabled=true;
+try{const {error}=await supabaseClient.rpc('record_verified_consulting_credit',{p_user:user,p_amount:amount,p_reference:ref});if(error)throw error;form.reset();status.textContent='Accredito registrato.';try{await load();}catch{status.textContent+=' Aggiorna i portafogli manualmente.';}}catch{status.textContent='Accredito non eseguito: controlla riferimento duplicato, importo e autorizzazioni.';}finally{btn.disabled=false;}
+};
+supabaseClient?.auth.onAuthStateChange(()=>{sel.replaceChildren();form.reset();status.textContent='';});
 })();
 </script>
 </body></html>
