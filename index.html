@@ -39,7 +39,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));}</script>
-</head>
+<style>body>section[id]:not([hidden]){display:none!important}body>section#home:not([hidden]){display:block!important}body:has(>section[id]:target:not([hidden]))>section#home:not(:target){display:none!important}body>section[id]:target:not([hidden]){display:block!important}#mainMenu{z-index:20}#home .home-actions{position:relative!important;top:auto!important}#home .home-actions a{pointer-events:auto;min-height:48px;display:flex;align-items:center;justify-content:center}#seHomeArtwork{pointer-events:none}</style><script>function go(id){var t=document.getElementById(id);if(!t||!t.matches('body > section[id]')||t.hidden)id='account';if(location.hash!=='#'+id)location.hash=id;var m=document.getElementById('mainMenu');if(m)m.open=false;}document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.hash.slice(1));if(!t||!t.matches('body > section[id]'))return;if(t.hidden){e.preventDefault();go('account');}var m=document.getElementById('mainMenu');if(m)m.open=false;});</script></head>
 <body>
 
 <header>
@@ -256,8 +256,6 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </footer>
 
 <script>
-function go(id){const sections=[...document.querySelectorAll('body > section[id]')];let target=document.getElementById(id);if(!sections.includes(target))target=document.getElementById('home');if(target.hidden)target=document.getElementById('account');if(location.hash!=='#'+target.id && (location.hash||target.id!=='home'))history.replaceState(null,'','#'+target.id);sections.forEach(s=>{s.classList.toggle('se-active',s===target);s.classList.toggle('se-inactive',s!==target);});document.getElementById('mainMenu').open=false;window.scrollTo(0,0);if(target.id!=='home')target.scrollIntoView({block:'start'});}
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(document.getElementById(id)?.matches('body > section')){e.preventDefault();history.pushState(null,'','#'+id);go(id);}});function routePage(){go(location.hash.slice(1)||'home');}window.addEventListener('DOMContentLoaded',routePage);window.addEventListener('hashchange',routePage);window.addEventListener('popstate',routePage);
 document.getElementById("shareSite").addEventListener("click",async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",text:"Scopri la community sportiva.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById("shareStatus").textContent="Link copiato.";document.getElementById("inviteStatus").textContent="Link copiato.";}else{document.getElementById("shareStatus").textContent=url;}}catch(e){if(e.name!=="AbortError")document.getElementById("shareStatus").textContent=url;}});
 function pending(){
 alert("Funzione non ancora attiva.");
