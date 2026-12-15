@@ -539,4 +539,16 @@ try{const {data,error:ae}=await supabaseClient.auth.getUser();if(ae||data.user?.
 art.addEventListener('click',e=>{const a=e.target.closest('a.art-hotspot');if(!a)return;const h=a.getAttribute('href');if(h==='#mainMenu'){e.preventDefault();e.stopPropagation();menu.open=!menu.open;a.setAttribute('aria-expanded',String(menu.open));return;}if(a.dataset.artLang){e.preventDefault();e.stopPropagation();const flag=document.querySelector('.flags [data-lang="'+a.dataset.artLang+'"]');if(flag)flag.click();else location.href=a.href;return;}if(h.startsWith('#')){e.preventDefault();e.stopPropagation();window.go(h.slice(1));if(a.dataset.focus)setTimeout(()=>{const f=document.getElementById(a.dataset.focus);if(f){f.scrollIntoView({block:'start'});f.querySelector('input')?.focus({preventScroll:true});}},100);}});
 menu.addEventListener('toggle',()=>art.querySelector('[aria-controls="mainMenu"]').setAttribute('aria-expanded',String(menu.open)));
 })();
+</script><style id="se-home-link-fix">
+#artworkInteractive{display:block!important;position:relative!important;aspect-ratio:1870/841!important;width:100%!important;overflow:visible!important;padding:0!important;margin:0!important}
+#artworkInteractive>#seHomeArtwork{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;margin:0!important;pointer-events:none!important}
+#artworkInteractive>a.art-hotspot{display:block!important;position:absolute!important;z-index:1000!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
+#artworkInteractive>a.art-hotspot:focus-visible{outline:2px solid white!important}
+</style><script>
+(function(){
+const art=document.getElementById('artworkInteractive'), menu=document.getElementById('mainMenu');
+if(!art||!menu)return;
+function show(id){const t=document.getElementById(id);if(!t||!t.matches('body > section[id]')||t.hidden)return false;location.hash=id;document.querySelectorAll('body > section[id]').forEach(s=>s.classList.toggle('route-current',s===t));document.body.classList.add('route-ready');menu.open=false;window.scrollTo(0,0);return true;}
+art.addEventListener('click',function(e){const a=e.target.closest('a.art-hotspot');if(!a)return;const href=a.getAttribute('href');if(href==='#mainMenu'){e.preventDefault();e.stopImmediatePropagation();menu.open=!menu.open;a.setAttribute('aria-expanded',String(menu.open));return;}if(a.dataset.artLang){e.preventDefault();e.stopImmediatePropagation();const lang=a.dataset.artLang;if(lang==='it'){document.cookie='googtrans=; Max-Age=0; path=/';document.cookie='googtrans=; Max-Age=0; path=/; domain='+location.hostname;location.assign(location.pathname+'?lang=it#home');}else{const flag=document.querySelector('.flags [data-lang="'+lang+'"]');if(flag)flag.click();else location.assign(a.href);}return;}if(href.startsWith('#')){e.preventDefault();e.stopImmediatePropagation();if(show(href.slice(1))&&a.dataset.focus){const f=document.getElementById(a.dataset.focus);if(f){f.scrollIntoView({block:'start'});f.querySelector('input')?.focus({preventScroll:true});}}}},true);
+})();
 </script></body></html>
